@@ -1,0 +1,61 @@
+#trivia,#europe{margin-top:20px;border-radius:22px;overflow:hidden;background:white;box-shadow:0 5px 30px #043e2110}
+.qhead,.railHero{color:white;background:linear-gradient(90deg,#00302144,#002618ef 75%),url(crowd.jpg) center 45%/cover;padding:clamp(24px,4vw,62px);font-size:19px}
+.qhead h3,.railHero h3{font-size:clamp(42px,5vw,80px);letter-spacing:-.045em;line-height:1.02;margin:12px 0;font-weight:900}
+.qhead b{color:#c4ff76;font-size:16px}
+.levels,.answers,.meter,.railLayout,.board{display:grid;gap:14px}
+.levels{grid-template-columns:repeat(5,1fr);padding:3%}
+.levels button,.answers button{font-size:20px;font-weight:800;border:2px solid #deebe4;border-radius:15px;padding:22px 10px}
+.levels span{display:flex;justify-content:center;align-items:end;gap:3px;margin-bottom:12px;direction:ltr}
+.levels i{width:7px;background:#008755;border-radius:3px}
+.levels button:hover,.answers button:enabled:hover,.stops button:hover{background:#effbef;border-color:#009259}
+.qbox,.railLayout{padding:clamp(16px,3vw,46px)}
+.qbox{max-width:930px;margin:auto}
+.qtop,.qfoot,.answers button{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.resetQuiz,.ticketStory a{color:#006744;text-decoration:underline;font-weight:700}
+.meter{grid-template-columns:repeat(10,1fr);gap:5px;margin:18px 0}
+.meter i{height:7px;border-radius:10px;background:#e5eee9}
+.meter .here{background:#96db3a}
+.meter .yes{background:#00905b}.meter .no{background:#ce4242}
+.qbox h3,.ticketStory h3{font-size:clamp(24px,2.5vw,36px);line-height:1.2;margin:25px 0;outline:0}
+.answers{grid-template-columns:1fr 1fr}
+.answers button{justify-content:start;padding:15px;text-align:right}
+.answers b{background:#e6eee9;border-radius:50%;width:34px;line-height:34px;text-align:center;flex:none}
+.answers button:disabled{cursor:default;color:#55675d}
+.answers .yes:disabled{border-color:#00a567;background:#e4ffed;color:#035438}
+.answers .no:disabled{border-color:#d04c42;background:#fff2ef;color:#862b24}
+.qfoot{margin-top:20px;min-height:50px;flex-wrap:wrap}
+.go{background:#00583e;color:white;font-weight:800;padding:12px 18px;border-radius:10px}
+.go:hover{background:#003825}
+.railHero{aspect-ratio:3;display:flex;align-items:center;background:linear-gradient(90deg,transparent 40%,#00291699 72%,#00291644),url(train.webp) left center/cover}
+.railHero h3{color:#ffefc7;text-shadow:0 3px 10px #002513}
+.railLayout{grid-template-columns:29% 1fr;gap:4%}
+.stops{position:relative;display:grid}
+.stops:before{position:absolute;content:'';right:20px;top:7%;bottom:7%;border-right:2px dashed #92af9e}
+.stops button{display:flex;align-items:center;gap:12px;text-align:right;padding:12px 14px;font-weight:700;border-radius:10px;position:relative}
+.stops button:before{content:'';width:10px;height:10px;border-radius:50%;background:white;border:2px solid #008557;flex:none}
+.stops b{opacity:.78}
+.stops button[aria-pressed=true]{background:#00583e;color:white}
+.stops button[aria-pressed=true]:before{background:#c4ff76}
+.ticketStory{padding:22px;background:#f3f7f4;border-radius:16px}
+.ticketStory>b{color:#006044}
+.board{grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font-size:21px;font-weight:800;border-bottom:2px dashed #cbded3;padding:18px 0}
+.board img,.board small{display:block;margin:auto;height:44px;line-height:44px;color:#547261}
+.board strong{font-size:clamp(38px,5vw,78px);line-height:1;font-weight:900}
+.ticketStory h3{margin:20px 0 6px}.ticketStory p{margin:0 0 20px;font-size:18px}
+@media(max-width:900px){
+#zone .switcher{display:grid;grid-template-columns:repeat(3,1fr)}
+.railLayout{grid-template-columns:100%;gap:15px}
+.stops{display:flex;overflow:auto;gap:6px;padding-bottom:5px;scrollbar-width:thin}
+.stops button{flex:none;background:#edf4ee;gap:6px;padding:10px}
+.stops:before,.stops button:before{display:none}
+.levels{gap:6px}.levels button{font-size:16px}
+}
+@media(max-width:650px){
+.railHero{aspect-ratio:2.15;padding:12px;background-size:100% 100%,auto 100%;background-image:linear-gradient(90deg,transparent 24%,#002916bd 58%,#002916),url(train.webp)}
+.railHero h3{font-size:7vw}
+.levels,.answers{grid-template-columns:1fr;gap:8px}
+.levels button{display:flex;align-items:center;gap:20px;padding:12px 18px;font-size:18px}
+.levels span{margin:0}.answers button{padding:9px;font-size:17px}
+.ticketStory{padding:14px;font-size:14px}.ticketStory p{font-size:16px}.board{font-size:16px;gap:6px}.go{padding:10px 12px}
+.qbox h3{margin:15px 0}.qfoot{margin-top:12px}.qhead{font-size:16px}
+}

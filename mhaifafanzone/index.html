@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://haifa-green-1913.golan22.chatgpt.site https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#002a20"><title>מכבי חיפה Fanzone</title><meta name="description" content="אתר האוהדים של מכבי חיפה"><link rel="icon" href="green-fan-zone.webp"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="zone.css"><link rel="stylesheet" href="fans.css"><link rel="stylesheet" href="fantasy.css"><link rel="stylesheet" href="stadium.css"><link rel="stylesheet" href="visitor.css"><link rel="stylesheet" href="compact.css"><link rel="stylesheet" href="news.css"><body id="home"><a class="skipSite" href="#content">דילוג לתוכן</a>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></symbol><symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM9 10V6a3 3 0 0 1 6 0v4"/></symbol><symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></symbol><symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3a4 4 0 0 0 8 0l6 3-2 5-3-1v11H7V10l-3 1-2-5z"/></symbol></svg>
+<header><div class="wrap row"><a class="brand" href="#home"><img src="green-fan-zone.webp" alt="Green Fan Zone"><b>מכבי חיפה <bdi>Fanzone</bdi><small>אתר האוהדים של מכבי חיפה</small></b></a>
+<nav aria-label="ניווט ראשי" id="mainMenu"><a href="#home">ראשי</a><a href="#zone">אזור האוהדים</a><a href="#squad">הסגל</a><a href="#staff">הצוות המקצועי</a><a href="#games">לוח משחקים</a><a href="#history">היסטוריה</a><a href="#stadium">סמי עופר</a></nav>
+<div class="tools"><button class="arcade" aria-controls="arcade" aria-label="לאזור המשחקים"><svg viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q0 4-4 2l-3-3H9l-3 3q-4 2-4-2l1-6q1-6 5-6Z"/><path d="M6 11h4M8 9v4m7-1h.2m2-2h.2"/></svg><b dir="rtl">משחקים</b></button><button aria-label="תפריט" id="menu" aria-controls="mainMenu" aria-expanded="false"><svg><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></div></header>
+<main id="content" tabindex="-1">
+<section class="hero" aria-label="מכבי חיפה" aria-roledescription="קרוסלה"><div id="scene"></div><canvas id="dust" aria-hidden="true"></canvas><div id="starsquad"></div>
+<div class="copy" aria-live="polite" aria-atomic="true"><div class="stars">★ ★ ★</div><h1>מכבי חיפה <bdi>Fanzone</bdi></h1><p>אתר האוהדים של מכבי חיפה</p>
+<div class="actions"><a class="btn" href="#squad"><svg><use href="#shirt"/></svg>הכירו את הסגל</a><a class="btn outline" href="#games"><svg><use href="#cal"/></svg>לוח משחקים</a></div></div>
+<div class="heroNav" role="group" aria-label="בחירת שקף"><div class="pager"></div></div></section>
+<section id="next"></section><section id="arcade" class="wrap block" tabindex="-1" aria-labelledby="arcTitle">
+<h2 id="arcTitle">אזור המשחקים</h2>
+<div class="gameGrid">
+<button data-play="green-legends" aria-haspopup="dialog">
+<span class="boxArt"><img loading="lazy" src="green-legends/cover.webp" alt=""></span>
+<b dir="ltr">GREEN <i>LEGENDS</i></b>
+<span>בחרו מתוך 92 קבוצות בחמש ליגות ושחקו 5 על 5.</span>
+<strong>למשחק</strong></button>
+<button data-play="green-run" aria-haspopup="dialog">
+<span class="boxArt"><canvas width="600" height="360" aria-hidden="true"></canvas></span>
+<b dir="ltr">GREEN <i>RUN</i></b>
+<span>קפצו מעל מכשולים ואספו כדורי זהב בסמי עופר.</span>
+<strong>למשחק</strong></button>
+</div></section>
+<section id="zone" class="wrap block">
+<div class="row"><h2>אזור האוהדים</h2><strong dir="ltr">MHFC / 1913</strong></div>
+<div class="switcher" role="group" aria-label="פעילויות אוהדים">
+<button data-page="lineup" aria-controls="lineup"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 12h5m6 0h5M9 2v4h6V2M9 22v-4h6v4"/><circle class="accent" cx="12" cy="12" r="3"/></svg><span dir="auto">בונה ההרכב</span></button>
+<button data-page="duel" aria-controls="duel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6 2 7l3 14 4-1"/><rect x="9" y="3" width="12" height="16" rx="2"/><path class="accent" d="m15 7 3 4-3 4-3-4Z"/></svg><span dir="auto">קרב קלפים</span></button>
+<button data-page="facts" aria-controls="facts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-3-4-3.7-4-8a7 7 0 1 1 14 0c0 4.3-4 5-4 8Z"/><path class="accent" d="M9.5 10 12 12.5l2.5-2.5M12 13v4M10 21h4"/></svg><span dir="auto">הידעת?</span></button>
+<button data-page="kits" aria-controls="kits"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 3-6 3 2 6 3-1v10h10V11l3 1 2-6-6-3a4 4 0 0 1-8 0Z"/><path class="accent" d="m7 17 10-7M8 20l9-6"/></svg><span dir="auto">חולצות</span></button>
+<button data-page="trivia" aria-controls="trivia"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-4 1h8"/><path class="accent" d="m10 9 1.5 1.5 3-3"/></svg><span dir="auto">טריוויה</span></button>
+<button data-page="europe" aria-controls="europe"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="16" rx="4"/><path d="M4 11h16M12 2v9M8 18l-3 4m11-4 3 4"/><path class="accent" d="M8 14.5h1m6 0h1"/></svg><span dir="auto">אירופה</span></button>
+<button data-page="fantasy" aria-controls="fantasy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1-5 0L2 6l2 5 3-1v11h11v-8"/><path class="accent" d="M18 2q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5Zm-6 10v4m-2-2h4"/></svg><span dir="auto">מדי פנטזי</span></button>
+<button id="fanGame" aria-controls="arcade"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 4 5 12 .4 4-3 4-5 1l-2-3H9l-2 3c-2 3-5.4 3-5-1C3 9 4 5 7 5Z"/><path class="accent" d="M5.5 10h4M7.5 8v4m8.5-1h.3m2-2h.3"/></svg><span dir="rtl">משחקים</span></button>
+</div>
+<div id="lineup">
+<div class="lineTools"><select aria-label="מערך" dir="ltr" id="formation"><option>4-3-3</option><option>4-4-2</option><option>4-2-3-1</option><option>4-1-4-1</option><option>4-1-2-1-2</option><option>4-3-1-2</option><option>4-3-2-1</option><option>4-2-2-2</option><option>4-2-4</option><option>4-5-1</option><option>3-5-2</option><option>3-4-3</option><option>3-4-2-1</option><option>3-4-1-2</option><option>3-3-1-3</option><option>3-2-4-1</option><option>5-3-2</option><option>5-4-1</option><option>5-2-3</option><option>5-2-1-2</option></select><b id="count"></b><button id="fill">השלמה אוטומטית</button><button id="reset">ניקוי</button><button id="undo" disabled>ביטול פעולה</button><button id="linePng">הורדת ההרכב כתמונה ↓</button></div>
+<div class="work"><div class="grass"><div class="fieldLines"><i></i></div><div id="pitch"></div></div>
+<div class="bench"><div class="row"><h3>בנק השחקנים</h3><span id="total"></span></div><input id="query" type="search" placeholder="חיפוש לפי שם או מספר" aria-label="חיפוש שחקן"><div id="roles"></div><div id="bank"></div></div></div>
+<div id="hintBar"><span id="advice" aria-live="polite"></span><button id="removePlayer" hidden>הוצאה מההרכב</button><button id="cancelPick" hidden>ביטול</button></div><small id="saved">ההרכב נשמר אוטומטית בדפדפן הזה.</small>
+</div>
+<div id="duel" hidden><div id="modes"><button>השוואה חופשית</button><button>נגד המחשב</button></div><div id="arena"></div><p class="note">דירוגי הקלפים נוצרו למשחק האוהדים בלבד. הם אינם נתונים רשמיים של המועדון או של EA.</p></div>
+<div id="fantasy" hidden></div><div id="trivia" hidden></div><div id="europe" hidden></div><div id="kits" hidden>
+<div class="kitHead"><div><h3>ארכיון החולצות</h3><span>43 עונות · בית וחוץ</span></div><select aria-label="בחירת עונה" id="kitYear" dir="ltr"></select></div>
+<div id="years"></div><div id="pairView" aria-live="polite"></div>
+<div class="kitFoot"><button id="older">עונה קודמת</button><button id="newer">עונה הבאה</button></div>
+<details><summary>על האיורים ומקורות המידע</summary>העונה מוצגת לפי שנת הפתיחה. האיורים מפשטים את הגזרה והדוגמה ומשתמשים בסמל אחיד. כשלא נמצא תיעוד מספק, מוצג עיצוב משוער בצבעי המועדון עם סימון מפורש. מקורות המידע כוללים את אתר המועדון, ויקישיתוף ו־Football Kit Archive.</details>
+</div><div id="facts" hidden><div id="factView"></div></div>
+</section>
+
+<section class="wrap block" id="squad"><div class="row"><h2>סגל השחקנים</h2><strong dir="ltr">2026/27</strong></div><div class="filters"></div><div class="grid" id="players"></div><button class="more" id="expand"></button></section>
+<section id="staff"><div class="wrap block"><h2>הצוות המקצועי</h2><div id="crew" class="grid"></div><button class="more" id="allCrew">לכל הצוות</button></div></section>
+<section class="wrap block" id="games"><div class="row"><h2>לוח משחקים</h2></div><div id="fixtures"></div><p>השעות לפי שעון ישראל. מומלץ לבדוק את המועד הסופי באתר המועדון.</p></section>
+<section id="history"><div class="wrap block"><h2>רגעים בירוק</h2><div class="stories"><article><img src="old.jpg" alt="חגיגות האליפות הראשונה"><b>1984</b><h3>האליפות הראשונה</h3><p>שער של משה סלקטר מול מכבי רמת עמידר בקריית אליעזר העניק לחיפה את התואר הראשון שלה בליגה.</p></article><article><img src="double.jpg" alt="שחקני חיפה חוגגים"><b>1991</b><h3>הדאבל הראשון</h3><p>אחרי הזכייה באליפות, הירוקים גברו על הפועל פתח תקווה בגמר הגביע והשלימו דאבל היסטורי.</p></article><article><img src="title.jpg" alt="הנפת הצלחת"><b>2021</b><h3>הצלחת חוזרת לכרמל</h3><p>עשר שנים אחרי האליפות הקודמת, מכבי הניפה לראשונה צלחת בסמי עופר. זו הייתה הראשונה מבין שלוש אליפויות רצופות.</p></article></div></div></section></main>
+<section id="stadium" aria-labelledby="stadTitle">
+ <div class="wrap">
+  <div class="stadHero">
+   <span lang="en">SAMMY OFER  /  HAIFA</span>
+   <h2 id="stadTitle">אצטדיון סמי עופר</h2>
+   <p>מהיציע הצפוני עד קו הדשא</p>
+   <a href="#stadTour">לסיור בתלת־ממד ↓</a>
+  </div>
+  <div class="stadNumbers"><div><b>30,955</b>מקומות ישיבה</div><div><b>UEFA 4</b>דירוג האצטדיון</div><div><b>6</b>קומות ביציע המערבי</div></div>
+  <div id="stadTour">
+   <div class="tourBar"><h3>סיור בתלת־ממד</h3><button id="stadExpand" aria-pressed="false">הגדלה ⛶</button></div>
+   <div id="arenaStage">
+    <canvas id="arenaView" tabindex="0" aria-label="מודל תלת־ממדי של האצטדיון. לגרירה השתמשו באצבע, בעכבר או בחיצי המקלדת"></canvas>
+    <div class="stadHUD"><button id="stadRoof" aria-pressed="false">הסתרת הגג</button><button id="stadHome">איפוס מבט</button></div>
+    <div class="stadZoom"><button aria-label="התקרבות" id="stadPlus">+</button><button aria-label="התרחקות" id="stadMinus">−</button></div>
+    <div class="stadTip">גררו לסיבוב · צבטו לזום</div>
+   </div>
+   <div id="stadStops" role="group" aria-label="תחנות הסיור"></div>
+   <div class="stadCaption"><div aria-live="polite"><b id="stadLabel"></b><p id="stadInfo"></p></div><button id="stadNext">לתחנה הבאה ←</button></div>
+  </div>
+  <p class="stadNote">הדמיית אוהדים להמחשה בלבד. המודל אינו מציג את שדה הראייה ממושב מסוים.</p>
+  <div class="stadRefs">מקורות · אתר אצטדיון סמי עופר · KSS</div>
+ </div>
+</section>
+<footer id="legal">
+ <div class="wrap">
+  <strong>מכבי חיפה Fanzone · אתר אוהדים עצמאי</strong>
+  <p>זהו אתר אוהדים לא רשמי. הוא אינו מופעל על ידי מועדון הכדורגל מכבי חיפה, אינו מייצג אותו ואינו מתיימר לפעול בשמו או בחסותו.</p>
+  <p>© הזכויות בתמונות ובתכנים שמקורם באתר מכבי חיפה שמורות למועדון הכדורגל מכבי חיפה, לצלמים ולבעלי הזכויות המתאימים, לפי העניין. הזכויות בסמלים, בסימני המסחר, במוזיקה ובשאר היצירות שייכות לבעליהן. הצגת התכנים או הורדת עיצוב אינן מקנות רישיון לשימוש ביצירות או בסמלים.</p>
+  <p>דירוגי השחקנים ומדי הפנטזי נוצרו להנאת האוהדים ואינם פרסומים רשמיים של המועדון.</p>
+  <div class="legalLinks">
+   <button data-panel="privacy" aria-haspopup="dialog">מדיניות פרטיות ועוגיות</button>
+   <button data-panel="terms" aria-haspopup="dialog">תנאי שימוש</button>
+   <button data-panel="access" aria-haspopup="dialog">נגישות</button>
+   <a href="#home">חזרה למעלה ↑</a>
+  </div>
+ </div></footer>
+<button id="newsKey" aria-label="פתיחת חדשות מכבי חיפה" aria-controls="newsDrawer" aria-haspopup="dialog" aria-expanded="false">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h16v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8h3zm0 0v13m4-9h8m-8 4h3v4H9zm6 0h2m-2 4h2"/></svg>
+חדשות</button>
+<dialog id="newsDrawer" aria-labelledby="newsTitle">
+ <div class="ndHead"><div><strong id="newsTitle">חדשות מכבי חיפה</strong><span>כדורגל · הקבוצה הבוגרת</span></div>
+ <button type="button" autofocus id="newsClose" aria-label="סגירת החדשות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="ndFilters" role="group" aria-label="סינון לפי מקור">
+  <button data-feed="all" aria-pressed="true">הכול</button>
+  <button data-feed="one" aria-pressed="false">ONE</button>
+  <button data-feed="sport5" aria-pressed="false">ספורט 5</button>
+  <button data-feed="sport1" aria-pressed="false">ספורט 1</button>
+  <button data-feed="ynet" aria-pressed="false">ynet</button>
+ </div>
+ <div class="ndScroll" tabindex="0" role="region" aria-label="כותרות לפי סדר הפרסום">
+ <div id="newsState" role="status"></div><ol id="newsItems"></ol>
+ </div>
+ <div class="ndFoot"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 8v5l3 1"/></svg>רענון כל 6 שעות</span><span id="newsTime"></span></div>
+</dialog>
+<button id="accessKey" data-panel="access" aria-label="הגדרות נגישות" aria-haspopup="dialog" title="נגישות"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M3 8q9 3 18 0M12 10v5m0-1-5 8m5-8 5 8"/></svg></button>
+<aside id="consent" aria-label="עוגיות ואחסון בדפדפן" hidden>
+ <div><strong>עוגיות ופרטיות</strong><p id="noticeText">תשתית האתר משתמשת בעוגיית אבטחה חיונית. אין באתר עוגיות פרסום או מדידה מטעמנו. ההרכב וההעדפות נשמרים בדפדפן הזה.</p></div>
+ <button data-panel="privacy" aria-haspopup="dialog">מידע וניהול</button><button hidden id="essentialOnly">חיוניות בלבד</button><button id="noticeOK">הבנתי</button>
+</aside>
+<dialog class="policy" id="privacy" aria-labelledby="privacyHeading">
+ <div class="policyHead"><h2 id="privacyHeading">מדיניות פרטיות ועוגיות</h2><button aria-label="סגירת מדיניות פרטיות">×</button></div>
+ <div class="policyBody">
+ <p>מכבי חיפה Fanzone הוא אתר אוהדים עצמאי. אין צורך בחשבון או במסירת פרטים אישיים כדי לגלוש ולשחק.</p>
+ <h3>מה נשמר במכשיר?</h3>
+ <p>בונה ההרכב שומר אוטומטית את המערך, השחקנים והמיקומים. כשתבחרו לשמור חולצה לעריכה, יישמרו גם העיצוב, הכיתוב, השם והמספר שהקלדתם. אפשר להשתמש בכינוי או להשאיר את השם ריק. התמונות להורדה נוצרות אצלכם בדפדפן.</p>
+ <p>ההרכב, החולצה, העדפת המקשים ב־Green Legends, הגדרות הנגישות ובחירת העוגיות נשמרים באחסון המקומי של הדפדפן (localStorage) עד לשינוי או למחיקה. קוד האתר אינו שולח את התוכן הזה לשרת. במכשיר משותף משתמשים אחרים באותו דפדפן עשויים לראות אותו.</p>
+ <h3>אבטחה ואירוח</h3>
+ <p>האתר מתארח ב־GitHub Pages. כותרות החדשות נטענות משירות האתר ב־ChatGPT Sites. בעת הגלישה ספקי התשתית עשויים לעבד מידע טכני כגון כתובת IP, סוג הדפדפן ומועד הבקשה לצורכי תפעול ואבטחה, ולהחזיק יומנים בהתאם למדיניות שלהם.</p>
+ <p>Cloudflare עשויה להציב את עוגיית האבטחה <bdi>__cf_bm</bdi> לזיהוי פעילות אוטומטית. היא פגה אחרי 30 דקות רצופות של חוסר פעילות. היא פועלת ברמת התשתית גם לפני סגירת ההודעה. ניתן לחסום עוגיות בדפדפן, אך הדבר עלול להשפיע על הגישה לאתר.</p>
+ <p>אין באתר פרסום מותאם אישית. קוד האתר אינו מבקש גישה למיקום, למצלמה או למיקרופון.</p>
+ <div id="analyticsOptions" hidden>
+ <h3>מדידת שימוש ב־Google Analytics</h3>
+ <p>רק לאחר אישור נשלחים ל־Google נתוני ביקור ושימוש, למשל צפייה בדף, פתיחת חלונית החדשות ופתיחת משחק. הדפדפן מעביר גם מידע טכני על המכשיר והחיבור. המדידה משתמשת בעוגיות ששמן מתחיל ב־<bdi>mhfz_ga</bdi> לתקופה של עד 180 יום. השם על החולצה ותוכן ההרכב אינם נשלחים כחלק מאירועי המדידה שהגדרנו.</p>
+ <p>אפשר להשתמש באתר גם ללא מדידה. ביטול האישור מפסיק את המדידה בדפדפן הזה, מוחק את עוגיות המדידה של האתר וטוען את הדף מחדש. הוא אינו מוחק נתונים שכבר נשלחו.</p>
+ <p id="analyticsStatus" role="status"></p>
+ <button id="allowAnalytics">אישור מדידה</button> <button id="denyAnalytics">חיוניות בלבד</button>
+ </div>
+ <h3>ניהול המידע</h3>
+ <p>הכפתור הבא מוחק את ההרכב, החולצה, העדפת המקשים ב־Green Legends, העדפות הנגישות ובחירת העוגיות מהדפדפן הזה וטוען את האתר מחדש. הוא לא מוחק קבצים שהורדתם או עוגיות של ספק התשתית.</p>
+ <button id="clearLocal">מחיקת הנתונים המקומיים</button><p id="clearStatus" role="status"></p>
+ </div>
+</dialog>
+<dialog class="policy" id="terms" aria-labelledby="termsHeading">
+ <div class="policyHead"><h2 id="termsHeading">תנאי שימוש</h2><button aria-label="סגירת תנאי השימוש">×</button></div>
+ <div class="policyBody">
+ <h3>אתר אוהדים עצמאי</h3><p>תנאים אלה חלים על השימוש במכבי חיפה Fanzone. האתר מיועד להנאה אישית של אוהדים. הוא אינו מייצג את מועדון הכדורגל מכבי חיפה, את מנהלת הליגות או את הנהלת האצטדיון. אין באתר מכירת כרטיסים או מוצרים.</p>
+ <h3>מידע והדמיות</h3><p>הרכבים, דירוגים, מדים דמיוניים, משחקים וסיור האצטדיון נועדו לבידור ולהמחשה. נתוני סגל ומועדי משחקים עשויים להשתנות. יש לוודא פרטים אצל הגורם הרשמי לפני נסיעה או רכישה.</p>
+ <h3>יצירה וזכויות</h3><p>אפשר ליצור ולהוריד תמונות לשימוש אישי בכפוף לדין ולזכויות בעלי התוכן. הזכויות בתמונות, במוזיקה, בסמלים ובסימני המסחר שייכות לבעליהן. ההורדה אינה מעניקה רישיון מסחרי או אישור להציג עיצוב כמוצר רשמי. אין להזין מידע פרטי של אחרים ללא רשותם.</p>
+ <h3>שימוש הוגן ובטוח</h3><p>אין להשתמש באתר באופן שפוגע באחרים, מפר זכויות או משבש את פעילותו. שמרו עותק של עיצובים שתרצו לשמור. מחיקת נתוני הדפדפן או מעבר למכשיר אחר עלולים למנוע גישה לעיצובים הקודמים. אין בתנאים אלה כדי לגרוע מזכויות שאינן ניתנות להתניה לפי דין.</p>
+ <button data-panel="privacy">למדיניות הפרטיות</button>
+ </div>
+</dialog>
+<dialog class="policy" id="access" aria-labelledby="accessHeading">
+ <div class="policyHead"><h2 id="accessHeading">נגישות והתאמה אישית</h2><button aria-label="סגירת הגדרות נגישות">×</button></div>
+ <div class="policyBody">
+ <label><input type="checkbox" id="bigText"> הגדלת טקסט ותצוגה</label>
+ <label><input type="checkbox" id="contrast"> ניגודיות מוגברת</label>
+ <label><input type="checkbox" id="lessMotion"> הפחתת תנועה והסתרת הספירה לאחור</label>
+ <label><input type="checkbox" id="linksOn"> הדגשת קישורים</label>
+ <button id="resetOptions">איפוס הגדרות</button>
+ <h3>ניווט במקלדת</h3><p>לחצו Tab כדי לעבור בין פעולות, Enter או רווח לבחירה ו־Esc לסגירת חלון. בבונה ההרכב אפשר לבחור שחקן ואז עמדה ללא גרירה. בסיור השתמשו בחיצים ובמקשי הפלוס והמינוס.</p>
+ <p>במשחק Green Run זזים בחיצים וקופצים ברווח. מקש P משהה את המשחק. ב־Green Legends אפשר לפתוח את ״איך משחקים״ לבחירת מקשים ולהוראות לשלט. המשחקים והסיור כוללים תוכן חזותי שאין לו חלופה קולית מלאה. הפחתת תנועה אינה עוצרת משחק פעיל.</p>
+ </div>
+</dialog>
+<dialog id="profilePopup" aria-labelledby="playerHeading"><button aria-label="סגירה" id="close">×</button><div id="bio"></div></dialog><script src="data.js"></script><script src="app.js"></script><dialog id="pngView" aria-labelledby="pngTitle"><div><strong id="pngTitle"></strong><button aria-label="סגירת התמונה">×</button></div><img alt=""><p>אפשר גם ללחוץ לחיצה ארוכה על התמונה כדי לשמור אותה בטלפון.</p><a>הורדת PNG ↓</a></dialog>
+<script src="export.js"></script><script src="zone.js"></script><dialog id="runWindow" aria-label="משחקים"></dialog>
+<style>
+.tools button.arcade{display:flex;align-items:center}
+html:has(#runWindow[open]){overflow:hidden}
+#runWindow{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:none;border-radius:0;background:#04241f;overflow:hidden}
+#runWindow iframe{display:block;border:none;width:100%;height:100%}
+</style>
+<script src="run-dialog.js"></script><script src="kits.js"></script><script src="fans.js"></script><script src="fantasy.js"></script><script src="stadium.js"></script><script src="visitor.js"></script><script src="news.js"></script><script src="analytics.js"></script></body></html>

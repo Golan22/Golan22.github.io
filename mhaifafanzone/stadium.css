@@ -1,0 +1,46 @@
+@media(min-width:941px) and (max-width:1260px){header nav{gap:.85vw;font-size:14px;white-space:nowrap}header .tools .arcade b{display:none}}
+#stadium{background:#f3f7f5;padding:clamp(28px,5vw,72px) 0;color:#002e24}
+#stadium h2,#stadium h3,#stadium p{margin:0}
+#stadium h2:before,#stadium h2:after{display:none}
+#stadium .stadHero{border-radius:24px;padding:clamp(24px,5vw,72px);color:white;background:linear-gradient(270deg,#001d18f5,#002c25aa 40%,#00261e10),url(stadium.jpg) center/cover}
+.stadHero span{display:inline-block;direction:ltr;color:#bdff65;letter-spacing:3px;font:bold 12px Arial}
+#stadium h2{font-size:clamp(34px,5vw,78px);letter-spacing:-.04em;line-height:1.15;margin:12px 0 5px;color:white}
+.stadHero p{font-size:clamp(17px,2vw,26px)}
+.stadHero a,#stadNext{display:inline-block;background:#baff53;color:#052b22;padding:12px 20px;border-radius:12px;font-weight:850;margin-top:24px}
+.stadNumbers{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:32px 0;gap:20px 0}
+.stadNumbers div+div{border-right:1px solid #ccdcd4}
+.stadNumbers b{display:block;direction:ltr;color:#00694a;font-size:clamp(24px,3vw,44px);line-height:1.2;font-weight:900}
+#stadTour{background:#012c24;color:white;border-radius:22px;overflow:hidden;scroll-margin-top:12px}
+#stadTour.expanded{position:fixed;inset:0;z-index:10000;border-radius:0;overflow:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body:has(#stadTour.expanded){overflow:hidden}
+.tourBar,.stadCaption{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 24px}
+#stadium h3{font-size:clamp(20px,2vw,27px);line-height:1.25}
+#stadium button{font-weight:750;min-height:42px}
+#stadExpand,.stadHUD button,.stadZoom button{background:#012e29dc;border:1px solid #ffffff55;border-radius:12px;padding:7px 14px;color:white}
+#arenaStage{position:relative;height:clamp(385px,43vw,610px);background:linear-gradient(#183d54,#70aebe 50%,#264f46);overflow:hidden;direction:ltr}
+#stadTour.expanded #arenaStage{flex:1 0 300px}
+#arenaView{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#arenaView:active{cursor:grabbing}
+.stadHUD,.stadZoom,.stadTip{position:absolute;display:flex;gap:6px;direction:rtl}
+.stadHUD{right:14px;top:14px}
+.stadZoom{bottom:14px;left:14px;flex-direction:column}
+.stadZoom button{font-size:24px;width:45px;padding:0}
+.stadTip{bottom:15px;right:14px;background:#00291dc9;padding:7px 12px;border-radius:10px;font-size:14px;pointer-events:none}
+#stadStops{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:16px 18px 0}
+#stadStops button{border-radius:10px;color:#e4faf1;background:#ffffff10;padding:8px}
+#stadStops button[aria-pressed=true]{background:#e2b96c;color:#162c20}
+#stadLabel{color:#f4d69c;font-size:19px}
+#stadInfo{color:#d8ede4}
+#stadNext{margin:0;white-space:nowrap}
+.stadNote,.stadRefs{font-size:14px;color:#46645b;padding-top:12px}
+
+@media(max-width:760px){
+ .stadNumbers{font-size:12px;margin:22px 0}.stadNumbers b{font-size:22px}
+ 
+ #stadStops{grid-template-columns:repeat(3,1fr);padding:10px 10px 0}
+ #stadStops button{font-size:14px;padding:6px 2px}
+ .stadCaption,.tourBar{padding:14px}
+ .stadCaption{align-items:stretch;flex-direction:column;font-size:15px}
+ .stadHUD button,#stadExpand{font-size:14px;padding:6px 10px}
+ #stadTour.expanded .stadCaption{display:none}
+}

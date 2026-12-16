@@ -1,0 +1,136 @@
+/* Short cover displays and narrow multitasking panes */
+@media(max-width:540px) and (max-height:730px){
+ header .row{height:60px}
+ header .brand img{height:50px;width:50px}
+ header .brand{font-size:clamp(16px,5vw,21px);gap:4px}
+ header .brand small{font-size:clamp(10px,2.9vw,12px)}
+ header .tools .arcade{min-height:42px;padding:6px}
+ header .tools .arcade b{display:none}
+ header #menu{min-width:36px;min-height:42px;justify-content:center}
+ .hero{height:calc(73vw + 252px)}
+ #starsquad{height:73vw}
+ .copy{top:18px}
+ .copy p{font-size:17px;margin-bottom:14px}
+ .copy h1{font-size:min(15vw,72px)}
+ .copy h1 bdi{font-size:min(10vw,44px);margin-bottom:6px}
+ .copy .actions{gap:7px}
+ .copy .actions .btn{padding:10px 11px;font-size:14px}
+ #next .row{gap:10px;padding:16px 0}
+ #zone .switcher button{min-height:67px;padding:8px 0;gap:5px}
+ #zone .switcher svg{height:24px;width:24px}
+ #zone .lineTools{gap:5px}
+ #zone .fstage{top:60px}
+ .block{padding:26px 0}
+ #stadium #arenaStage{height:clamp(280px,54dvh,370px)}
+ #stadium #stadTour.expanded #arenaStage{flex-basis:220px}
+}
+@media(max-width:940px){
+ header nav.open{max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;gap:0;padding:6px 5% calc(12px + env(safe-area-inset-bottom))}
+ header nav.open a{display:flex;align-items:center;min-height:44px}
+ header nav.open a.mobile-shop{display:none}
+ #zone input[type=search],#zone select#formation,#zone select#kitYear,#zone .deck select{font-size:16px}
+}
+@media(max-width:540px) and (max-height:500px){
+ #zone .fstage{position:static}
+}
+/* Inner screen and horizontal split windows */
+@media(min-width:580px) and (max-width:940px) and (max-height:740px), (min-width:580px) and (max-width:740px) and (min-height:741px){
+ .hero{height:clamp(290px,43vw,396px)}
+ #starsquad{left:0;width:50%;height:min(43vw,390px)}
+ #starsquad img{left:25%}
+ #starsquad img:nth-child(2){left:76%}
+ .hero .copy{width:49%;right:1%;top:47%;transform:translateY(-50%)}
+ .copy h1{font-size:7.7vw;line-height:1.06;margin:7px 0}
+ .copy h1 bdi{font-size:5.2vw;margin-bottom:10px}
+ .copy p{margin-bottom:16px;font-size:clamp(16px,2.3vw,21px)}
+ .copy .stars{font-size:18px}
+ .copy .actions{gap:8px}
+ .copy .actions .btn{font-size:clamp(13px,1.8vw,16px);padding:11px 10px;gap:4px;white-space:nowrap}
+ .pager{bottom:3px}
+ .block{padding:26px 0}
+ #next .row{gap:12px;padding:16px 0;flex-wrap:wrap;text-align:center}
+ #next .fixture{min-width:62%;width:auto;flex:1}
+ #next h3{font-size:20px}
+ #next .side img{width:44px;height:44px}
+ #next .side{font-size:15px}
+ #next .clock{gap:11px}
+ #next .clock b{font-size:21px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #zone .switcher{gap:6px;margin-top:12px}
+ #zone .switcher button{font-size:14px;gap:5px;min-height:58px;padding:8px 0;border-radius:12px;flex-direction:row}
+ #zone .switcher svg{width:23px;height:23px}
+ #zone .lineTools{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}
+ #zone .lineTools button,#zone .lineTools #linePng{font-size:13px;min-height:41px;width:auto;padding:8px}
+ #zone .lineTools b{margin:0 4px 0 auto}
+ #zone .work{grid-template-columns:minmax(0,1.48fr) minmax(228px,1fr);height:clamp(396px,76dvh,580px);gap:10px}
+ #zone .grass,#zone .bench{height:100%;min-width:0}
+ #zone .bench{padding:9px}
+ #zone .bench h3{font-size:17px}
+ #zone #roles{flex-wrap:wrap;gap:3px}
+ #zone #roles button{font-size:12px;padding:6px 2px;min-width:38px}
+ #zone #bank{display:block}
+ #zone #bank button{min-height:50px;gap:8px;padding:4px}
+ #zone #bank img{width:40px;height:44px}
+ #zone #pitch :is(img,i){width:clamp(36px,7.6dvh,51px);height:auto}
+ #zone #pitch b{font-size:12px;line-height:1.08;padding:2px 3px}
+ #zone #pitch[data-lines="6"] :is(img,i){width:clamp(32px,6.2dvh,43px)}
+ #zone #pitch[data-lines="6"] b{font-size:11px}
+ #zone .fworkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,1.1fr);overflow:visible}
+ #zone #feditor{overflow:visible}
+ #zone .fstage{position:sticky;top:70px;align-self:start;flex-direction:column;padding:12px;border-radius:0 0 0 16px}
+ #zone #fside{flex-direction:row}
+ #zone #fantasy #fpreview{width:min(100%,60dvh)}
+ #zone .fcontrols{gap:10px;padding:12px;min-width:0}
+ #zone .fcontrols h3{font-size:24px}
+ #zone .fexport button{font-size:14px}
+ #zone .frow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #stadium #arenaStage{height:clamp(250px,57dvh,450px)}
+ #stadium #stadTour.expanded #arenaStage{flex-basis:160px}
+}
+@media(min-width:760px) and (max-width:940px) and (max-height:740px){
+ #zone .switcher{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #zone .switcher button{flex-direction:column;font-size:13px;min-height:68px}
+ #zone .switcher svg{width:25px;height:25px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:580px) and (max-width:739px){
+ #zone .lineTools #linePng{width:100%}
+ #zone .lineTools button{flex:auto}
+ #zone .lineTools b{margin:0}
+ .copy .actions .btn svg{display:none}
+}
+@media(max-width:940px) and (max-height:540px) and (orientation:landscape){
+ header .row{height:54px}
+ header .brand img{width:48px;height:48px}
+ header nav.open{max-height:calc(100dvh - 54px);grid-template-columns:1fr 1fr}
+ #consent{max-height:42dvh;gap:7px;padding:8px 14px;display:flex}
+ #consent p{font-size:13px}
+ #consent button{font-size:14px;padding:6px 10px}
+ #consent[hidden]{display:none}
+ #zone .fstage{top:54px}
+ #stadTour.expanded .stadCaption{display:none}
+ #stadTour.expanded #stadStops{grid-template-columns:repeat(6,1fr);padding:6px;gap:4px}
+ #stadTour.expanded #stadStops button{padding:4px;font-size:13px}
+ #stadTour.expanded .tourBar{padding:5px 12px}
+}
+
+header .tools .arcade b,#fanGame span{font-family:inherit;font-style:normal;letter-spacing:0}
+#arcade{padding-bottom:0;scroll-margin-top:86px}
+.gameGrid{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gameGrid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;position:relative;isolation:isolate;overflow:hidden;padding:clamp(20px,2.5vw,36px);text-align:right;color:white;background:#00271d;border-radius:20px;min-height:clamp(250px,23vw,335px);gap:10px}
+.gameGrid .boxArt,.boxArt:after{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.boxArt img{transform:translateX(-42%);width:100%;height:100%;object-fit:cover;object-position:right center;mask-image:linear-gradient(to left,transparent,#000 22%)}
+.boxArt:after{content:"";z-index:1;background:linear-gradient(270deg,#001b16 1%,#002219c9 42%,transparent 82%),linear-gradient(0deg,#00181096,transparent 60%)}
+[data-play=green-run] .boxArt{background:radial-gradient(ellipse at 26% 43%,#07b57966,transparent 50%),linear-gradient(#00292266,#003129b0),url(crowd.jpg) center/cover}
+.boxArt canvas{position:absolute;left:-16%;height:98%;width:84%;object-fit:contain;bottom:0}
+.gameGrid b{margin-inline-end:8px;font:italic 400 clamp(36px,4vw,62px)/.98 ArcadeTitle,Impact,sans-serif;text-align:left}
+.gameGrid i{display:block;color:#bcff40}
+.gameGrid button>span:not(.boxArt){max-width:60%;font-size:16px;line-height:1.35}
+.gameGrid strong{margin-top:5px;display:flex;gap:10px;align-items:center;background:#bcff40;color:#00291e;padding:10px 20px;border-radius:10px;font-size:17px}
+.gameGrid strong:before{content:"";border:6px solid transparent;border-left:10px solid currentColor;border-right:0}
+.gameGrid button:is(:hover,:focus-visible) strong{background:white}
+@font-face{font-family:ArcadeTitle;src:url(green-legends/anton-latin-400-normal.woff2);font-display:swap}
+#runWindow[open]{display:flex;flex-direction:column;padding:0}
+#runWindow iframe{flex:1;min-height:0}
+#runWindow>button{align-self:flex-start;color:#bcff40;font-weight:bold;padding:8px 18px;min-height:38px}
+@media(max-width:700px){.gameGrid{grid-template-columns:1fr;gap:12px;margin-top:14px}.gameGrid button{min-height:226px;gap:6px}.gameGrid button>span:not(.boxArt){font-size:15px}}
