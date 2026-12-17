@@ -165,7 +165,60 @@ function fixture(g,short){
  const side=([n,p])=>'<div class="side">'+n+'<img alt="" src="'+p+'"></div>'
  return '<div class="fixture">'+side(teams[0])+'<div class="when">'+date.slice(0,10).split('-').reverse().join('.')+'<b>'+date.slice(11)+'</b>'+(short?'':info(g))+'</div>'+side(teams[1])+'</div>'
 }
-$('#fixtures').innerHTML=games.map(g=>fixture(g,false)).join('')
+;(()=>{
+ const list=$('#fixtures'),note=$('#games p'),hint=note.textContent
+ // Date, opponent, Haifa at home, Haifa goals, opponent goals, ground, club colours.
+ const results=[
+  ['12.12.2026','הפועל רמת גן',false,2,0,'עירוני רחובות','#a11828','ר״ג'],
+  ['05.12.2026','הפועל חיפה',false,2,0,'סמי עופר','#c22131','ה״ח'],
+  ['02.12.2026','בית״ר ירושלים',true,2,2,'סמי עופר','#ffce32','י־ם'],
+  ['28.11.2026','בני סכנין',false,0,1,'דוחא','#b21a32','ב״ס']
+ ]
+ const css=document.createElement('style')
+ css.textContent=`
+ #games>.row{flex-wrap:wrap;gap:16px}
+ .match-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#e1ece6;padding:4px;border-radius:16px;width:min(100%,336px);isolation:isolate}
+ .match-switch:before{content:"";position:absolute;inset:4px 4px 4px auto;width:calc(50% - 4px);background:#005438;box-shadow:0 2px 6px #002d2020;border-radius:12px;z-index:-1;transition:transform .26s ease}
+ .match-switch.past:before{transform:translateX(-100%)}
+ .match-switch button{background:transparent;border:0;border-radius:12px;font:inherit;font-weight:800;color:#103b2d;min-height:44px;transition:color .2s}
+ .match-switch button[aria-pressed=true]{color:white}
+ .match-switch button:focus-visible{outline:3px solid #079873;outline-offset:3px}
+ #games .match-score{display:flex;align-items:center;justify-content:center;gap:10px;font-variant-numeric:tabular-nums;margin:4px 0}
+ .match-mark{display:grid;place-items:center;width:52px;aspect-ratio:1;flex:none;border-radius:50%;border:3px double currentColor;font-size:17px}
+ .match-status{display:block;width:fit-content;margin:5px auto 0;border-radius:24px;padding:2px 12px;font-size:13px}
+ @media(max-width:720px){#games .match-switch{width:100%}#games .match-switch button{font-size:15px}#games #fixtures{margin-top:16px}.match-mark{width:44px;font-size:14px}#games .side{text-align:center}}
+ @media(prefers-reduced-motion:reduce){.match-switch:before,.match-switch button{transition:none}}
+ `
+ document.head.append(css)
+ const control=document.createElement('div')
+ control.className='match-switch'
+ control.setAttribute('role','group')
+ control.setAttribute('aria-label','תצוגת לוח משחקים')
+ control.innerHTML='<button type="button" aria-controls="fixtures">משחקים קרובים</button><button type="button" aria-controls="fixtures">תוצאות אחרונות</button>'
+ $('#games .row').append(control)
+ list.setAttribute('aria-live','polite')
+ function result([date,name,home,us,them,ground,color,abbr]){
+  const haifa='<div class="side">מכבי חיפה<img alt="" src="logo.svg"></div>'
+  const opponent='<div class="side">'+name+'<span aria-hidden="true" class="match-mark" style="background:'+color+';color:'+(color==='#ffce32'?'#212121':'white')+'">'+abbr+'</span></div>'
+  const [label,ink,bg]=us>them?['ניצחון','#005438','#dcf7e9']:us===them?['תיקו','#354c57','#eaf0f3']:['הפסד','#95202c','#ffe8ea']
+  const score='<b class="match-score" dir="rtl"><span>'+(home?us:them)+'</span><span>:</span><span>'+(home?them:us)+'</span></b>'
+  return '<div class="fixture">'+(home?haifa:opponent)+'<div class="when">'+date+score+'ליגת העל · '+ground+'<span class="match-status" style="color:'+ink+';background:'+bg+'">'+label+'</span></div>'+(home?opponent:haifa)+'</div>'
+ }
+ let past=false,upcomingCount
+ function render(showPast){
+  past=showPast
+  control.classList.toggle('past',past)
+  Array.from(control.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Number(past))))
+  const upcoming=games.filter(g=>stamp(g)>Date.now())
+  upcomingCount=upcoming.length
+  list.innerHTML=past?results.map(result).join(''):upcoming.map(g=>fixture(g,false)).join('')||'<p>טרם נקבעו משחקים נוספים.</p>'
+  note.textContent=past?'תוצאות ליגת העל עד 12.12.2026 · הקבוצה הביתית מימין':hint
+ }
+ control.children[0].onclick=()=>render(false)
+ control.children[1].onclick=()=>render(true)
+ render(false)
+ setInterval(()=>{if(!past&&games.filter(g=>stamp(g)>Date.now()).length!==upcomingCount)render(false)},30000)
+})()
 let last
 function count(){
  let g=games.find(g=>stamp(g)>Date.now())
@@ -243,3 +296,4 @@ count();setInterval(count,1000);active()
   })
  })
 })()
+
