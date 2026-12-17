@@ -155,8 +155,18 @@ function profile(k){
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 roster();crew()
-;(()=>{
+try{localStorage.removeItem('mhfz.matches.v1')}catch{}
 const games=[['2026-12-21T20:30','מכבי תל אביב','ta.png','סמי עופר'],['2026-12-26T17:30','הפועל רעננה','ran.svg','סמי עופר'],['2026-12-29T19:45','הפועל פתח תקווה','pt.png','שלמה ביטוח'],['2027-01-02T15:00','עירוני קריית שמונה','ks.svg','סמי עופר']]
+const stamp=g=>Date.parse(g[0]+':00+02:00')
+function info(g){return (g===games[1]?'גביע המדינה':'ליגת העל')+' · '+g[3]}
+function fixture(g,short){
+ const [date,name,pic,loc]=g
+ let teams=[['מכבי חיפה','logo.svg'],[name,pic]]
+ if(loc!=='סמי עופר')teams.reverse()
+ const side=([n,p])=>'<div class="side">'+n+'<img alt="" src="'+p+'"></div>'
+ return '<div class="fixture">'+side(teams[0])+'<div class="when">'+date.slice(0,10).split('-').reverse().join('.')+'<b>'+date.slice(11)+'</b>'+(short?'':info(g))+'</div>'+side(teams[1])+'</div>'
+}
+;(()=>{
  const list=$('#fixtures'),note=$('#games p'),hint=note.textContent
  // Date, opponent, Haifa at home, Haifa goals, opponent goals, ground, club colours.
  const results=[
@@ -188,100 +198,37 @@ const games=[['2026-12-21T20:30','מכבי תל אביב','ta.png','סמי עו�
  control.innerHTML='<button type="button" aria-controls="fixtures">משחקים קרובים</button><button type="button" aria-controls="fixtures">תוצאות אחרונות</button>'
  $('#games .row').append(control)
  list.setAttribute('aria-live','polite')
- const names={'Maccabi Tel Aviv':'מכבי תל אביב','Hapoel Raanana':'הפועל רעננה','Hapoel Petah Tikva':'הפועל פתח תקווה','Kiryat Shmona':'עירוני קריית שמונה','Ironi Tiberias':'עירוני טבריה','Hapoel Jerusalem':'הפועל ירושלים','Maccabi Petah Tikva':'מכבי פתח תקווה','Hapoel Beer Sheva':'הפועל באר שבע','Hapoel Tel Aviv':'הפועל תל אביב','Maccabi Netanya':'מכבי נתניה','Bnei Sakhnin':'בני סכנין','Beitar Jerusalem':'בית״ר ירושלים','Hapoel Haifa':'הפועל חיפה','Hapoel Ramat Gan':'הפועל רמת גן'}
- const tz='Asia/Jerusalem',format=opts=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,...opts})
- const day=format({day:'2-digit',month:'2-digit',year:'numeric'}),time=format({hour:'2-digit',minute:'2-digit'})
- const fallback=games.map(([dt,name,,venue],i)=>({at:Date.parse(dt+':00+02:00'),name,home:venue==='סמי עופר',state:'scheduled',competition:i===1?'FA Cup':'Premier League'}))
- results.forEach(([date,name,home,us,them])=>fallback.push({at:Date.parse(date.split('.').reverse().join('-')+'T12:00Z'),home,name,us,them,state:'final',competition:'Premier League'}))
- const next=$('#next'),key='mhfz.matches.v1'
- let data={games:fallback,checked:0},past=false,failed=false,busy=false,timer,signature='',kick=0
- const valid=d=>d&&Number.isFinite(d.checked)&&Array.isArray(d.games)&&d.games.length&&d.games.every(m=>m&&typeof m.name==='string'&&typeof m.competition==='string'&&Number.isFinite(m.at)&&['final','scheduled','live'].includes(m.state)&&(m.state==='scheduled'||[m.us,m.them].every(x=>Number.isInteger(x)&&x>=0&&x<100)))
- try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved))data=saved}catch{}
- const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
- const nameOf=m=>Object.hasOwn(names,m.name)?names[m.name]:esc(m.name)
- const info=m=>{
-  const league=m.competition==='Premier League'?'ליגת העל':m.competition.startsWith('FA Cup')?'גביע המדינה':esc(m.competition)
-  const ground=m.home||nameOf(m)==='הפועל חיפה'?'סמי עופר':games.find(g=>g[1]===nameOf(m)&&g[3]!=='סמי עופר')?.[3]||results.find(g=>g[1]===nameOf(m)&&!g[2])?.[5]||'משחק חוץ'
-  return league+' · '+ground
- }
- css.textContent+=`
- #next .match-score{display:flex;justify-content:center;gap:12px;font-size:36px}
- .score-live{background:#bb1936;color:white;display:inline-block;border-radius:24px;padding:4px 12px;font-size:15px;font-weight:800}
- #next .match-mark{width:44px}
- #games .score-live{font-size:13px;padding:3px 8px}
- #next .goal-flash{color:#007547;font-size:24px;font-weight:900}
- @media(prefers-reduced-motion:no-preference){.goal-flash{animation:goalGlow .6s ease-in-out 4 alternate}@keyframes goalGlow{to{transform:scale(1.08);text-shadow:0 0 14px #46ef9b}}}
- `
- function row(m,banner=false){
-  const name=nameOf(m),badge=games.find(g=>g[1]===name)?.[2],history=results.find(g=>g[1]===name)
+ function result([date,name,home,us,them,ground,color,abbr]){
   const haifa='<div class="side">מכבי חיפה<img alt="" src="logo.svg"></div>'
-  const mark='<span aria-hidden="true" class="match-mark" style="background:'+(history?.[6]||'#234c43')+';color:'+(history?.[6]==='#ffce32'?'#212121':'white')+'">'+(history?.[7]||name.split(' ').map(w=>w[0]).slice(0,3).join(''))+'</span>'
-  const opponent='<div class="side">'+name+(badge?'<img alt="" src="'+badge+'">':mark)+'</div>'
-  const date=day.format(m.at).replaceAll('/','.')
-  let center=date+'<b>'+time.format(m.at)+'</b>'
-  if(m.state!=='scheduled'){
-   const score='<b class="match-score" dir="rtl"><span>'+(m.home?m.us:m.them)+'</span><span>:</span><span>'+(m.home?m.them:m.us)+'</span></b>'
-   const [label,ink,bg]=m.us>m.them?['ניצחון','#005438','#dcf7e9']:m.us===m.them?['תיקו','#354c57','#eaf0f3']:['הפסד','#95202c','#ffe8ea']
-   const phase=m.minute==='HT'?'מחצית':m.minute?'דקה '+esc(m.minute):'בשידור חי'
-   center=m.state==='final'?date+score+'<span class="match-status" style="color:'+ink+';background:'+bg+'">'+label+'</span>':'<span class="score-live">● LIVE · '+phase+'</span>'+score
-  }
-  return '<div class="fixture">'+(m.home?haifa:opponent)+'<div class="when">'+center+(banner?'':info(m))+'</div>'+(m.home?opponent:haifa)+'</div>'
+  const opponent='<div class="side">'+name+'<span aria-hidden="true" class="match-mark" style="background:'+color+';color:'+(color==='#ffce32'?'#212121':'white')+'">'+abbr+'</span></div>'
+  const [label,ink,bg]=us>them?['ניצחון','#005438','#dcf7e9']:us===them?['תיקו','#354c57','#eaf0f3']:['הפסד','#95202c','#ffe8ea']
+  const score='<b class="match-score" dir="rtl"><span>'+(home?us:them)+'</span><span>:</span><span>'+(home?them:us)+'</span></b>'
+  return '<div class="fixture">'+(home?haifa:opponent)+'<div class="when">'+date+score+'ליגת העל · '+ground+'<span class="match-status" style="color:'+ink+';background:'+bg+'">'+label+'</span></div>'+(home?opponent:haifa)+'</div>'
  }
- const near=m=>m.state!=='final'&&m.at-Date.now()<=900000&&Date.now()-m.at<14400000
- function render(force=false){
-  const now=Date.now(),rows=data.games,stale=failed||data.stale||!data.checked||now-data.checked>22200000
-  const live=rows.find(m=>m.state==='live'&&near(m)&&!stale&&now-data.checked<120000)
-  const waiting=rows.find(m=>near(m)&&m.at<=now&&!live)
-  const upcoming=rows.filter(m=>m.state==='scheduled'&&m.at>now).sort((a,b)=>a.at-b.at).slice(0,6)
-  const done=rows.filter(m=>m.state==='final').sort((a,b)=>b.at-a.at).slice(0,6)
-  const focus=live||waiting||upcoming[0],sig=[focus?.at,!!live,!!waiting,past,stale].join('/')
-  if(!force&&sig===signature)return
-  signature=sig
+ let past=false,upcomingCount
+ function render(showPast){
+  past=showPast
   control.classList.toggle('past',past)
-  Array.from(control.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(past))))
-  list.innerHTML=(past?done:live?[live,...upcoming]:upcoming).map(m=>row(m)).join('')||'<p>אין משחקים להצגה כרגע.</p>'
-  const checked=data.checked?day.format(data.checked)+' '+time.format(data.checked):'12.12.2026'
-  note.textContent=(past?'הקבוצה הביתית מימין':'השעות לפי שעון ישראל')+' · '+(stale?'נתונים שמורים':'365Scores')+' · '+checked
-  kick=0
-  if(!focus){next.innerHTML='<a class="more" href="#games">ללוח המשחקים</a>';return}
-  const title=live?'עכשיו במגרש':waiting?'ממתינים לעדכון':'המשחק הבא'
-  const right=live?'<p role="status">עודכן ב־'+time.format(data.checked)+'</p>':waiting?'<p>אין כרגע תוצאה מאומתת</p>':'<div class="clock"></div>'
-  next.innerHTML='<div class="wrap row"><div><h3>'+title+'</h3><p>'+info(focus)+'</p></div>'+row(waiting?{...focus,state:'scheduled'}:focus,true)+right+'</div>'
-  if(!live&&!waiting)kick=focus.at
+  Array.from(control.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Number(past))))
+  const upcoming=games.filter(g=>stamp(g)>Date.now())
+  upcomingCount=upcoming.length
+  list.innerHTML=past?results.map(result).join(''):upcoming.map(g=>fixture(g,false)).join('')||'<p>טרם נקבעו משחקים נוספים.</p>'
+  note.textContent=past?'תוצאות ליגת העל עד 12.12.2026 · הקבוצה הביתית מימין':hint
  }
- function tick(){
-  render()
-  if(!kick)return
-  const t=Math.max(0,Math.floor((kick-Date.now())/1000))
-  $('#next .clock').innerHTML=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].map((v,i)=>'<b>'+String(v).padStart(2,'0')+'<small>'+['ימים','שעות','דקות','שניות'][i]+'</small></b>').join('<i>:</i>')
- }
- async function sync(){
-  if(busy||document.hidden)return
-  busy=true
-  clearTimeout(timer)
-  let goal=false
-  try{
-   const r=await fetch('https://haifa-green-1913.golan22.chatgpt.site/api/matches',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(22000)})
-   if(!r.ok)throw Error()
-   const d=await r.json()
-   if(!valid(d)||d.checked<data.checked)throw Error()
-   goal=!d.stale&&Date.now()-data.checked<120000&&d.games.some(m=>m.state==='live'&&data.games.some(o=>o.id===m.id&&o.state==='live'&&o.us<m.us))
-   data=d;failed=false
-   if(!d.stale)try{localStorage.setItem(key,JSON.stringify(d))}catch{}
-  }catch{failed=true}
-  busy=false
-  render(true);tick()
-  const status=$('#next [role="status"]')
-  if(goal&&status){status.className='goal-flash';status.textContent='גול למכבי חיפה!';setTimeout(()=>{render(true);tick()},7000)}
-  const until=Math.min(...data.games.filter(m=>m.state==='scheduled'&&m.at>Date.now()).map(m=>m.at-Date.now()-900000))
-  timer=setTimeout(sync,failed||data.stale||data.games.some(near)?60000:Math.max(30000,Math.min(until,21600000+data.checked-Date.now())))
- }
- control.children[0].onclick=()=>{past=false;tick()}
- control.children[1].onclick=()=>{past=true;tick()}
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
- tick();setInterval(tick,1000);sync()
+ control.children[0].onclick=()=>render(false)
+ control.children[1].onclick=()=>render(true)
+ render(false)
+ setInterval(()=>{if(!past&&games.filter(g=>stamp(g)>Date.now()).length!==upcomingCount)render(false)},30000)
 })()
-active()
+let last
+function count(){
+ let g=games.find(g=>stamp(g)>Date.now())
+ if(!g){$('#next').innerHTML='<a class="more" href="#games">ללוח המשחקים</a>';return}
+ if(last!==g){$('#next').innerHTML='<div class="wrap row"><div><h3>המשחק הבא</h3><p>'+info(g)+'</p></div>'+fixture(g,true)+'<div class="clock"></div></div>';last=g}
+ let t=Math.floor((stamp(g)-Date.now())/1000)
+ $('.clock').innerHTML=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60].map((v,i)=>'<b>'+String(v).padStart(2,'0')+'<small>'+['ימים','שעות','דקות','שניות'][i]+'</small></b>').join('<i>:</i>')
+}
+count();setInterval(count,1000);active()
 
 ;(()=>{
  const grid=$('#players'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
