@@ -52,7 +52,19 @@
 
 <section class="wrap block" id="squad"><div class="row"><h2>סגל השחקנים</h2><strong dir="ltr">2026/27</strong></div><div class="filters"></div><div class="grid" id="players"></div><button class="more" id="expand"></button></section>
 <section id="staff"><div class="wrap block"><h2>הצוות המקצועי</h2><div id="crew" class="grid"></div><button class="more" id="allCrew">לכל הצוות</button></div></section>
-<section class="wrap block" id="games"><div class="row"><h2>לוח משחקים</h2></div><div id="fixtures"></div><p>השעות לפי שעון ישראל. מומלץ לבדוק את המועד הסופי באתר המועדון.</p></section>
+<section class="wrap block" id="games"><div class="row"><h2>לוח משחקים</h2></div><div id="fixtures"></div><p>השעות לפי שעון ישראל. מומלץ לבדוק את המועד הסופי באתר המועדון.</p>
+<div id="matchHub" style="margin-top:22px;padding:clamp(14px,3vw,28px);border:1px solid #bcd9ce;border-radius:20px;background:white;color:#003628">
+<strong style="font-size:1.4em">מרכז המשחק</strong> · <bdi>ScoreAxis</bdi>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0">
+<select id="matchChoice" aria-label="בחירת משחק למעקב" style="flex:1;min-width:0;max-width:100%;width:100%;flex-basis:260px;color:inherit;font:inherit;background:white;padding:12px;border-radius:10px;border:1px solid #719e8b">
+<option value="1">21.12.26 · מכבי חיפה מול מכבי תל אביב</option>
+<option value="2">26.12.26 · מכבי חיפה מול הפועל רעננה</option>
+<option value="3">29.12.26 · הפועל פתח תקווה מול מכבי חיפה</option>
+<option value="4">02.01.27 · מכבי חיפה מול קריית שמונה</option>
+</select>
+<button id="matchOpen" type="button" aria-expanded="false" aria-controls="matchView" aria-describedby="matchPrivacy" style="border:0;border-radius:12px;background:#005438;color:white;font:inherit;font-weight:800;padding:13px 22px;cursor:pointer">הצגת נתוני המשחק</button></div>
+<div id="matchPrivacy" style="font-size:0.95em;line-height:1.55">הנתונים מתעדכנים בזמן המשחק לפי זמינות הכיסוי. בפתיחה הדפדפן מתחבר ל־ScoreAxis, שעשויה לתעד כתובת IP ונתוני שימוש. אפשר להמשיך לגלוש בלי לפתוח.</div>
+<div id="matchView" hidden></div></div></section>
 <section id="history"><div class="wrap block"><h2>רגעים בירוק</h2><div class="stories"><article><img src="old.jpg" alt="חגיגות האליפות הראשונה"><b>1984</b><h3>האליפות הראשונה</h3><p>שער של משה סלקטר מול מכבי רמת עמידר בקריית אליעזר העניק לחיפה את התואר הראשון שלה בליגה.</p></article><article><img src="double.jpg" alt="שחקני חיפה חוגגים"><b>1991</b><h3>הדאבל הראשון</h3><p>אחרי הזכייה באליפות, הירוקים גברו על הפועל פתח תקווה בגמר הגביע והשלימו דאבל היסטורי.</p></article><article><img src="title.jpg" alt="הנפת הצלחת"><b>2021</b><h3>הצלחת חוזרת לכרמל</h3><p>עשר שנים אחרי האליפות הקודמת, מכבי הניפה לראשונה צלחת בסמי עופר. זו הייתה הראשונה מבין שלוש אליפויות רצופות.</p></article></div></div></section></main>
 <section id="stadium" aria-labelledby="stadTitle">
  <div class="wrap">
@@ -84,6 +96,7 @@
   <p>זהו אתר אוהדים לא רשמי. הוא אינו מופעל על ידי מועדון הכדורגל מכבי חיפה, אינו מייצג אותו ואינו מתיימר לפעול בשמו או בחסותו.</p>
   <p>© הזכויות בתמונות ובתכנים שמקורם באתר מכבי חיפה שמורות למועדון הכדורגל מכבי חיפה, לצלמים ולבעלי הזכויות המתאימים, לפי העניין. הזכויות בסמלים, בסימני המסחר, במוזיקה ובשאר היצירות שייכות לבעליהן. הצגת התכנים או הורדת עיצוב אינן מקנות רישיון לשימוש ביצירות או בסמלים.</p>
   <p>דירוגי השחקנים ומדי הפנטזי נוצרו להנאת האוהדים ואינם פרסומים רשמיים של המועדון.</p>
+  <p>נתוני מרכז המשחק באדיבות <a style="color:inherit;text-decoration:underline" href="https://www.scoreaxis.com/" target="_blank" rel="noopener noreferrer">ScoreAxis</a></p>
   <div class="legalLinks">
    <button data-panel="privacy" aria-haspopup="dialog">מדיניות פרטיות ועוגיות</button>
    <button data-panel="terms" aria-haspopup="dialog">תנאי שימוש</button>
@@ -121,6 +134,7 @@
  <h3>מה נשמר במכשיר?</h3>
  <p>בונה ההרכב שומר אוטומטית את המערך, השחקנים והמיקומים. כשתבחרו לשמור חולצה לעריכה, יישמרו גם העיצוב, הכיתוב, השם והמספר שהקלדתם. אפשר להשתמש בכינוי או להשאיר את השם ריק. התמונות להורדה נוצרות אצלכם בדפדפן.</p>
  <p>ההרכב, החולצה, העדפת המקשים ב־Green Legends, הגדרות הנגישות ובחירת העוגיות נשמרים באחסון המקומי של הדפדפן (localStorage) עד לשינוי או למחיקה. קוד האתר אינו שולח את התוכן הזה לשרת. במכשיר משותף משתמשים אחרים באותו דפדפן עשויים לראות אותו.</p>
+ <h3>מרכז המשחק של ScoreAxis</h3><p>רק בלחיצה על ״הצגת נתוני המשחק״ נטען רכיב חיצוני. הדפדפן מעביר לספק כתובת IP, פרטי דפדפן ואת מזהה המשחק שבחרתם. הספק עשוי לשמור יומני שימוש ולהשתמש בעוגיות לפי <a href="https://www.scoreaxis.com/page/privacy-policy/" target="_blank" rel="noopener noreferrer">מדיניות הפרטיות שלו</a>. הבחירה נפרדת ממדידת השימוש באתר. סגירת הרכיב מפסיקה את טעינתו ואינה מוחקת מידע שכבר נשלח.</p>
  <h3>אבטחה ואירוח</h3>
  <p>האתר מתארח ב־GitHub Pages. כותרות החדשות נטענות משירות האתר ב־ChatGPT Sites. בעת הגלישה ספקי התשתית עשויים לעבד מידע טכני כגון כתובת IP, סוג הדפדפן ומועד הבקשה לצורכי תפעול ואבטחה, ולהחזיק יומנים בהתאם למדיניות שלהם.</p>
  <p>Cloudflare עשויה להציב את עוגיית האבטחה <bdi>__cf_bm</bdi> לזיהוי פעילות אוטומטית. היא פגה אחרי 30 דקות רצופות של חוסר פעילות. היא פועלת ברמת התשתית גם לפני סגירת ההודעה. ניתן לחסום עוגיות בדפדפן, אך הדבר עלול להשפיע על הגישה לאתר.</p>
@@ -142,6 +156,7 @@
  <div class="policyBody">
  <h3>אתר אוהדים עצמאי</h3><p>תנאים אלה חלים על השימוש במכבי חיפה Fanzone. האתר מיועד להנאה אישית של אוהדים. הוא אינו מייצג את מועדון הכדורגל מכבי חיפה, את מנהלת הליגות או את הנהלת האצטדיון. אין באתר מכירת כרטיסים או מוצרים.</p>
  <h3>מידע והדמיות</h3><p>הרכבים, דירוגים, מדים דמיוניים, משחקים וסיור האצטדיון נועדו לבידור ולהמחשה. נתוני סגל ומועדי משחקים עשויים להשתנות. יש לוודא פרטים אצל הגורם הרשמי לפני נסיעה או רכישה.</p>
+ <h3>תוצאות חיות ונתוני משחק</h3><p>מרכז המשחק מציג משחקים נבחרים באמצעות הרכיב הרשמי של ScoreAxis, בכפוף ל<a href="https://www.scoreaxis.com/widgets/" target="_blank" rel="noopener noreferrer">תנאי השימוש ברכיבים של ScoreAxis</a>. לוח המשחקים באתר מנוהל בנפרד. הנתונים עשויים להתעכב, להשתנות או להיות חסרים. הספק רשאי להפסיק את השירות ללא הודעה מראש. הצגת הרכיב אינה מעניקה רשות להעתיק את תכניו, להפיץ אותם מחדש או להסיר קרדיט.</p>
  <h3>יצירה וזכויות</h3><p>אפשר ליצור ולהוריד תמונות לשימוש אישי בכפוף לדין ולזכויות בעלי התוכן. הזכויות בתמונות, במוזיקה, בסמלים ובסימני המסחר שייכות לבעליהן. ההורדה אינה מעניקה רישיון מסחרי או אישור להציג עיצוב כמוצר רשמי. אין להזין מידע פרטי של אחרים ללא רשותם.</p>
  <h3>שימוש הוגן ובטוח</h3><p>אין להשתמש באתר באופן שפוגע באחרים, מפר זכויות או משבש את פעילותו. שמרו עותק של עיצובים שתרצו לשמור. מחיקת נתוני הדפדפן או מעבר למכשיר אחר עלולים למנוע גישה לעיצובים הקודמים. אין בתנאים אלה כדי לגרוע מזכויות שאינן ניתנות להתניה לפי דין.</p>
  <button data-panel="privacy">למדיניות הפרטיות</button>
@@ -167,6 +182,7 @@ html:has(#runWindow[open]){overflow:hidden}
 #runWindow{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:none;border-radius:0;background:#04241f;overflow:hidden}
 #runWindow iframe{display:block;border:none;width:100%;height:100%}
 </style>
-<script src="run-dialog.js"></script><script src="kits.js"></script><script src="fans.js"></script><script src="fantasy.js"></script><script src="stadium.js"></script><script src="visitor.js"></script><script src="news.js"></script><script src="analytics.js"></script></body></html>
+<script src="run-dialog.js"></script><script src="kits.js"></script><script src="fans.js"></script><script src="fantasy.js"></script><script src="stadium.js"></script><script src="visitor.js"></script><script src="news.js"></script><script src="analytics.js"></script><script src="match-hub.js"></script></body></html>
+
 
 
