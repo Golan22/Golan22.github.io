@@ -20,7 +20,7 @@ small{font:bold 13px Arial;letter-spacing:3px;display:flex;align-items:center;ga
 .primary,.primary:hover{color:#071407;background:var(--lime);border:0;font-size:21px;padding:14px 38px;box-shadow:0 4px 30px #aaff2222}
 #level{min-width:116px;background:#081b16cc}
 footer span{display:flex;align-items:center;gap:8px}footer span+span{border-left:1px solid #ffffff45;padding-left:22px}
-#veil{background:#03130ddb;z-index:6;display:grid;place-items:center;backdrop-filter:blur(9px)}
+#veil{z-index:6;display:grid;place-items:center;background:#03130ded}
 article{background:#10241e;padding:24px;width:min(92%,390px);border:1px solid #ffffff29;border-radius:18px;max-height:96dvh;overflow:auto;touch-action:pan-y}article *{touch-action:pan-y}article button{width:100%;margin-top:9px}h2{margin:0 0 15px}p{display:flex;justify-content:space-between;gap:8px;margin:9px 0}em{font:bold 14px Arial;color:var(--lime);direction:ltr}
 #hud{position:absolute;top:3%;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#061512ed;border-radius:8px;overflow:hidden;font:bold 16px Arial;white-space:nowrap}
 #hud>*{padding:9px}#score{background:var(--lime);color:black;font-size:20px}#clock{background:#21332c}
@@ -48,7 +48,7 @@ body.play .brand{display:block;position:fixed;left:3%;top:3.4%;opacity:.86;font-
 body.play .brand:after{content:"  /  5V5";color:var(--lime)}
 @media(max-width:880px){body.play .brand{display:none}#hud>*{padding:7px 9px}#hud{font-size:13px}#notice:not(:empty){top:calc(3% + 46px);font-size:14px}}
 @media(max-width:720px){body.play header{top:2%;right:2%;gap:4px}body.play .icon{padding:6px}body.play .icon svg{width:18px;height:18px}#hud{left:2%;transform:none}#hud span:before{display:none}#hud>*{padding:6px 7px}#score,#clock{font-size:15px}}
-</style><link rel="stylesheet" href="league.css?v=7">
+#setup .kit{filter:none}#setup .teamGrid{contain:layout paint} #setup{overscroll-behavior:contain}</style><link rel="stylesheet" href="league.css?v=7">
 <canvas id="field"></canvas>
 <main id="home">
 <section><small>5 LEAGUES &nbsp; / &nbsp; 92 CLUBS &nbsp; / &nbsp; 5V5</small><h1>GREEN<br><b>LEGENDS</b></h1>
@@ -62,4 +62,4 @@ body.play .brand:after{content:"  /  5V5";color:var(--lime)}
 <div hidden id="hud"><span style="border-left:6px solid #00be68">HFA</span><strong id="score"></strong><span style="border-right:6px solid #f43">TLV</span><time id="clock"></time></div><div id="notice" dir="rtl"></div>
 <div hidden id="touch"><div id="pad"><div id="stick"></div></div><button id="shoot">בעיטה</button><button id="pass">מסירה</button><button id="run">ספרינט</button><button id="lob">הרמה</button></div>
 <div id="setup" dir="rtl" hidden><div id="league"></div></div><div id="player" dir="rtl"></div><div hidden id="veil"><article dir="rtl" id="box"></article></div>
-<script type=module src="game.js?v=7"></script></html>
+<script type=module src="game.js?v=9"></script></html>

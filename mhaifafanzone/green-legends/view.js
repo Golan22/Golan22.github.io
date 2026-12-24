@@ -2,26 +2,37 @@ import * as T from './three.module.min.js'
 let canvas=document.getElementById('field')
 const pi=Math.PI,{sin,cos,abs,max,min}=Math
 const crowd=new Image()
+crowd.src='stand.webp'
 function paint(w,h,draw){
  let c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));return c
 }
 function grassMap(){
- const u=56
+ const u=28
  return paint(54*u,36*u,c=>{
  let seed=1721,random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- let data=c.createImageData(c.canvas.width,c.canvas.height),pixels=data.data
- for(let j=0,k=0;j<36*u;j++){
- let z=j/u-18
- for(let i=0;i<54*u;i++,k+=4){
- let x=i/u-27,n=(random()+random()-1)*19+3*sin(x*11+z*3)*sin(z*4+x*3)+1.8*sin(i*5)+1.2*cos(j*3)
+ const data=c.createImageData(54,36),pixels=data.data
+ const tile=paint(128,128,ctx=>{
+  const grain=ctx.createImageData(128,128)
+  for(let i=0;i<grain.data.length;i+=4){
+   let value=random()<.5?255:0
+   grain.data.set([value,value,value,random()*23],i)
+  }
+  ctx.putImageData(grain,0,0)
+ })
+ for(let j=0,k=0;j<36;j++){
+ let z=j-17.5
+ for(let i=0;i<54;i++,k+=4){
+ let x=i-26.5,n=(random()+random()-1)*3+3*sin(x*11+z*3)*sin(z*4+x*3)+1.8*sin(i*5)+1.2*cos(j*3)
  let l=1.04-.15*(x*x/729+z*z/324)+.085*cos(.32*x)*cos(.18*z)+.08*(Math.floor(x/3)&1)+.032*(Math.floor(z/3)&1)-.1*max(0,abs(z)-15)
  let mud=max(0,1-((abs(x)-23.6)**2*.36+z*z*.082)+n*.011)
  l+=.09*(Math.floor(x/3)&1)
  pixels[k]=54*l+n+mud*56;pixels[k+1]=128*l+n-mud*42;pixels[k+2]=56*l+n*.78-mud*14;pixels[k+3]=255
  }}
- c.putImageData(data,0,0)
+ const base=paint(54,36,ctx=>ctx.putImageData(data,0,0))
+ c.imageSmoothingEnabled=false;c.drawImage(base,0,0,54*u,36*u);c.imageSmoothingEnabled=true
+ c.fillStyle=c.createPattern(tile,'repeat');c.fillRect(0,0,54*u,36*u)
  c.translate(27*u,18*u);c.scale(u,u)
- for(let i=0;i<44000;i++){
+ for(let i=0;i<8500;i++){
  let x=random()*54-27,z=random()*36-18
  c.fillStyle=i%2?'#14392530':'#dcff8730';c.fillRect(x,z,.021,.03+random()*.09)
  }
@@ -35,7 +46,10 @@ function grassMap(){
  for(let s of [-1,1]){c.save();c.scale(s,1);c.strokeRect(16,-9,8,18);c.strokeRect(21,-5.7,3,11.4);arc(18,0,.1);arc(18,0,3.7,2.14,4.14);arc(24,15,.9,pi,1.5*pi);arc(24,-15,.9,.5*pi,pi);c.restore()}
  })
 }
-const grass=grassMap()
+// Keep turf generation out of menu startup.
+let grass
+function prepareGrass(){grass??=grassMap()}
+if(window.requestIdleCallback)requestIdleCallback(prepareGrass)
 const ads=paint(3072,72,c=>{
  c.fillStyle='#05182a';c.fillRect(0,0,3072,72);c.font='italic 900 46px Arial';c.textAlign='center'
  for(let i=0;i<8;i++){
@@ -85,7 +99,7 @@ function skeleton(q,t,celebrate){
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
 const names=['Grass noise','Normal maps','Roughness','Ambient occlusion','Floodlight shadows','Subsurface light','Wet reflections','Water caustics','Fresnel','Light shafts','Bloom','ACES filmic']
 const enabled=new Float32Array(12).fill(1)
-let quality=innerWidth<900?1:0,automatic=true
+let quality=matchMedia("(pointer:coarse)").matches?2:1,automatic=true
 const tip=document.createElement('output')
 tip.style.cssText='position:fixed;bottom:15%;left:50%;transform:translateX(-50%);background:#041926ee;padding:9px 15px;color:white;font:bold 14px Arial;border-radius:6px;pointer-events:none;white-space:nowrap;z-index:3'
 tip.hidden=true;document.body.append(tip)
@@ -98,38 +112,65 @@ qualityButton.style.cssText='position:fixed;left:2%;top:max(55px,13%);z-index:2;
 qualityButton.setAttribute('aria-label','איכות גרפיקה')
 function qualityLabel(){qualityButton.textContent='◆ '+['High','Medium','Low'][quality]}
 qualityLabel()
-qualityButton.onclick=()=>{quality=(quality+1)%3;automatic=false;qualityLabel();qualityButton.blur()}
+qualityButton.onclick=()=>{quality=(quality+1)%3;automatic=false;scale=1;qualityLabel();qualityButton.blur()}
 document.body.append(qualityButton)
 qualityButton.hidden=true
 new MutationObserver(()=>{if(document.querySelector('#hud').hidden)qualityButton.hidden=true}).observe(document.querySelector('#hud'),{attributes:true,attributeFilter:['hidden']})
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||qualityButton.hidden)return
  const n='1234567890-='.indexOf(e.key)
- if(n>=0){enabled[n]=1-enabled[n];announce(names[n]+(enabled[n]?' • ON':' • OFF'))}
+ if(n>=0){if(quality!==0){quality=0;automatic=false;scale=1;qualityLabel()}enabled[n]=1-enabled[n];announce(names[n]+(enabled[n]?' • ON':' • OFF'))}
 })
-let slowFrames=0,elapsed=0
-const strides=[]
+let slowFrames=0,elapsed=0,scale=1
+const strides=[],poses=[]
 
 let draw,lastMode,fx=0,fz=0,zoom=1,prev=0,angles=[]
 export function render(snap,mode,now){
+ if(!draw)prepareGrass()
  if(!draw)draw=canvas.getContext('webgl2',{antialias:false})?build():software
  let {p,b,id,charge,ready}=snap,frameTime=(now-prev)/1000||.016,dt=min(.1,frameTime);prev=now
- qualityButton.hidden=draw===software||document.querySelector('#hud').hidden
- if(automatic&&++slowFrames>15){
+ const hide=draw===software||document.getElementById('hud').hidden
+ if(qualityButton.hidden!==hide)qualityButton.hidden=hide
+ // Ignore long menu pauses. First reduce the pixel budget, then fall back
+ // on devices whose WebGL stack cannot keep up even at low resolution.
+ if(automatic&&draw!==software&&frameTime<1&&document.visibilityState==='visible'){
   elapsed+=min(.25,frameTime)
-  if(slowFrames===75){
-   if(elapsed>2.3&&quality<2){quality++;qualityLabel()}
+  if(++slowFrames===16){
+   const mean=elapsed/slowFrames
+   if(mean>.038){
+    if(quality<2){quality++;qualityLabel()}
+    else if(scale>.76)scale=.75
+    else if(mean>.078){
+     const next=canvas.cloneNode(false)
+     canvas.replaceWith(next)
+     canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
+     canvas=next;draw=software;qualityButton.hidden=true
+    }
+   }
    slowFrames=elapsed=0
   }
  }
- let speed=1-Math.exp(-dt*7),aspect=innerWidth/innerHeight
- if(mode==='replay'&&lastMode!=='replay'){fx=b.x;fz=b.z}
- if(!mode&&lastMode==='replay'){fx=fz=0;zoom=1}
+ const replay=mode==='replay',aspect=innerWidth/innerHeight
+ const reset=ready||lastMode===undefined||lastMode==='replay'&&!mode||replay&&lastMode!==mode
+ const blend=reset?1:1-Math.exp(-dt*(replay?10:6))
+ const targetX=ready?0:b.x*(replay?1:mode?.9:aspect<1?.9:.68)
+ const targetZ=ready?0:b.z*(replay?1:.66)
+ fx+=(targetX-fx)*blend;fz+=(targetZ-fz)*blend
+ // A fixed live lens avoids zoom pumping on every touch.
+ zoom+=((mode==='goal'?1.32:1)-zoom)*(reset?1:1-Math.exp(-dt*4))
  lastMode=mode
- let focus=mode==='goal'?p.filter(q=>b.x>0?!q.t:q.t).sort((a,d)=>abs(a.x-b.x)-abs(d.x-b.x))[0]:b
- fx+=((ready?0:focus.x*(mode?.95:aspect<1?.85:.68))-fx)*speed;fz+=((ready?0:focus.z*(mode?.92:.64))-fz)*speed
- zoom+=((mode==='goal'?1.85:mode==='replay'?1.4:ready?1:1.08-min(.12,Math.hypot(b.vx,b.vz)*.005))-zoom)*speed
  let frames=p.map((q,i)=>{
+ // Smooth short collision and sideline corrections in the picture only.
+ const prior=poses[i]
+ if(!reset&&prior){
+  const gap=Math.hypot(q.x-prior.x,q.z-prior.z)
+  const limit=max(.18,dt*14)
+  if(gap>limit&&gap<1.6){
+   const k=limit/gap
+   q={...q,x:prior.x+(q.x-prior.x)*k,z:prior.z+(q.z-prior.z)*k}
+  }
+ }
+ poses[i]=q
  let a=q.strike>.15?q.aim:ready?q.a+Math.sign(q.z)*q.s*.62:q.a,old=angles[i]??a
  angles[i]=ready?a:old+Math.atan2(sin(a-old),cos(a-old))*(1-Math.exp(-dt*19))
  let m={...palettes[i]}
@@ -148,7 +189,7 @@ const softShadow=paint(160,80,c=>{
 const glow=paint(128,128,c=>{let g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#ffffff');g.addColorStop(.12,'#edffffba');g.addColorStop(.4,'#b2fff037');g.addColorStop(1,'#96ebff00');c.fillStyle=g;c.fillRect(0,0,128,128)})
 function software(frames,b,id,charge,now,mode){
  if(!crowd.src)crowd.src='stand.webp'
- let c=canvas.getContext('2d'),w=innerWidth,h=innerHeight,r=min(1.6,devicePixelRatio),k=min(h/20.8,w/(w<h?23:35))*zoom
+ let c=canvas.getContext('2d'),w=innerWidth,h=innerHeight,r=min(1,devicePixelRatio,1100/Math.max(w,h)),k=min(h/20.8,w/(w<h?23:35))*zoom
  if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r)}
  c.setTransform(r,0,0,r,0,0)
  const K=z=>k/(1-.014*(z-fz)),X=(x,z)=>w*.5+(x-fx)*K(z),Y=z=>h*.59+(z-fz)*.625*K(z)
@@ -180,7 +221,7 @@ c.drawImage(ads,X(-27,-16.5),rail-ah,aw,ah+1)
  for(let z=-16.5;z<17;z+=.125){
  let y=Y(z),d=Y(z+.125)-y
  if(y>h||y+d<0)continue
- c.drawImage(grass,0,(z+18)*56,grass.width,7,X(-27,z),y,54*K(z),d+.85)
+ c.drawImage(grass,0,(z+18)*28,grass.width,3.5,X(-27,z),y,54*K(z),d+.85)
  }
  function oval(x,y,u,v,col,angle=0){c.fillStyle=col;c.beginPath();c.ellipse(x,y,u,v,angle,0,2*pi);c.fill()}
  function line(x,y,u,v,width,color){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
@@ -258,10 +299,10 @@ c.drawImage(ads,X(-27,-16.5),rail-ah,aw,ah+1)
 function build(){
  const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'}),scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.15,190)
 
- function texture(c){let m=new T.CanvasTexture(c);m.colorSpace=T.SRGBColorSpace;m.anisotropy=min(8,renderer.capabilities.getMaxAnisotropy());return m}
+ function texture(c){let m=new T.CanvasTexture(c);m.colorSpace=T.SRGBColorSpace;m.anisotropy=min(2,renderer.capabilities.getMaxAnisotropy());return m}
  const flat=(color,opts={})=>new T.MeshBasicMaterial({color,side:T.DoubleSide,...opts}),mat=color=>new T.MeshStandardMaterial({color,roughness:.74})
  function mesh(parent,g,m,x=0,y=0,z=0){let o=new T.Mesh(g,m);parent.add(o);o.position.set(x,y,z);return o}
- const cube=new T.BoxGeometry(),sphere=new T.SphereGeometry(1,14,10),coarse=new T.SphereGeometry(1,8,6),quad=new T.PlaneGeometry()
+ const cube=new T.BoxGeometry(),sphere=new T.SphereGeometry(1,10,7),coarse=new T.SphereGeometry(1,6,4),quad=new T.PlaneGeometry()
  function box(parent,m,x,y,z,w,h,d,g=cube){let o=mesh(parent,g,m,x,y,z);o.scale.set(w,h,d);return o}
  function plane(m,x,y,z,w,h,rx=0,ry=0){let o=box(scene,m,x,y,z,w,h,1,quad);o.rotation.set(rx,ry,0,'YXZ');return o}
  const white=flat(0xffffff),lime=flat(0xcaff28)
@@ -269,10 +310,10 @@ function build(){
  const maps={}
  function surface(kind){
   if(maps[kind])return maps[kind]
-  const N=256, heights=new Float32Array(N*N),index=(x,y)=>(y&255)*256+(x&255)
+  const N=128, heights=new Float32Array(N*N),index=(x,y)=>(y&127)*128+(x&127)
   const normal=new Uint8Array(N*N*4),rough=new Uint8Array(N*N*4)
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-   let u=x*pi/128,v=y*pi/128
+   let u=x*pi/64,v=y*pi/64
    heights[index(x,y)]=kind==='fabric'?2*sin(9*v+2*sin(3*u)+sin(u+v))+.16*sin(64*u)*cos(64*v):
     kind==='ball'?-2*Math.exp(-18*Math.min(sin(5*u+sin(3*v))**2,sin(3*v+sin(5*u))**2)):
     (Math.random()-.5)*1.3+.28*sin(45*u+3*sin(6*v))
@@ -313,6 +354,7 @@ function build(){
  for(const x of [-18,18])for(const z of [-24,24]){
   const light=new T.DirectionalLight(z<0?0xc6e7ff:0xfff8e4,1.04)
   light.position.set(x,22,z);scene.add(light);lights.push(light)
+  if(z>0)continue // Camera-side banks illuminate but never cross the lens.
   box(scene,structure,x,3.65,z*.86,.25,7.3,.38)
   const bank=plane(flat(0xffffff,{map:texture(grid)}),x,7.9,z*.86,6.3,1.05,-.24,z>0?pi:0)
   bank.material.color.copy(lamp.color)
@@ -329,45 +371,15 @@ function build(){
   cone.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),axis)
   cone.position.set(x,7.9,z*.86).addScaledVector(axis,-13.5);beams.push(cone)
  }
- // Tiered terraces and individually animated supporters.
- const stands=new T.Group();scene.add(stands)
+ // Project the existing packed terrace onto three raked stands.
+ // The camera side is open, including its walls, lights and advertising.
+ const matrix=new T.Matrix4(),tint=new T.Color()
  let seed=1234
  function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
- const crowdMat=flat(0xffffff,{side:T.FrontSide})
- crowdMat.onBeforeCompile=s=>{
-  Object.assign(s.uniforms,uniforms)
-  s.vertexShader='uniform float timeSec,cheer;\n'+s.vertexShader.replace('#include <begin_vertex>',`
-   vec3 transformed=position;
-   float k=instanceMatrix[3].x*7.3+instanceMatrix[3].z*11.;
-   transformed.y+=(.038+.31*cheer)*abs(sin(timeSec*(3.5+fract(k))+k))/max(.05,instanceMatrix[1].y);`)
- }
- const crowdBody=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),crowdMat,24000)
- crowdBody.frustumCulled=false;stands.add(crowdBody)
- const matrix=new T.Matrix4(),tint=new T.Color()
- let nFans=0
- function fan(x,y,z,r,h,color){
-  matrix.makeScale(r,h,r);matrix.setPosition(x,y,z)
-  crowdBody.setMatrixAt(nFans,matrix);crowdBody.setColorAt(nFans++,color)
- }
- for(const end of [false,true])for(const side of [-1,1]){
-  const length=end?36:68,dist=end?27.4:17.6
-  const face=(m,x,y,d,w,h,tilt=0)=>plane(m,end?side*d:x,y,end?x:side*d,w,h,tilt,end?-side*pi/2:side>0?pi:0)
-  face(structure,0,5,dist+5,length,16,-.77)
-  face(flat(0x253044),0,4.74,dist+3.4,length,.77)
-  face(flat(0x53c9c0),0,4.45,dist+3.32,length,.06)
-  face(structure,0,11,dist+6,length,1)
-  for(let x=-length/2;x<length/2;x+=8)face(flat(0x626672),x,5.2,dist+4.6,.61,13,-.76)
-  for(let row=0;row<22;row++)for(let col=0;col<length/.36;col++){
-   if((col*.36)%8<.73)continue
-   let d=dist+row*.397+rand()*.09,x=-length/2+col*.36+rand()*.20,y=1.35+row*.394+(row>8?.64:0)+rand()*.27
-   let X=end?side*d:x,Z=end?x:side*d
-   const jersey=rand()<.23?0xe4eeff:rand()<.53?0x029865:rand()<.8?0x17263f:0x7395ab
-   fan(X,y,Z,.23,.33,tint.set(jersey).multiplyScalar((.08+rand()*.37)*(1-row*.024)))
-   fan(X,y+.367,Z,.13,.155,tint.set(rand()<.6?0x362e32:0xd0a27c).multiplyScalar(.16+rand()*.4))
-  }
- }
- crowdBody.count=nFans
-
+ const fans=flat(0xbbc5d5,{map:texture(crowd)})
+ if(!crowd.complete)crowd.addEventListener('load',()=>fans.map.needsUpdate=true,{once:true})
+ const terraces=[plane(fans,0,5.8,-21.4,65,12.9,-.57)]
+ for(const side of [-1,1])terraces.push(plane(fans,31*side,5.8,0,45,12.9,-.57,-side*pi/2))
  let boards=flat(0xffffff,{map:texture(ads)})
  let net=flat(0xffffff,{transparent:true,depthWrite:false,opacity:.66,map:texture(paint(512,192,c=>{c.fillStyle='white';for(let i=0;i<512;i+=16){c.fillRect(i,0,1.45,192);c.fillRect(0,i,512,1.45)}}))})
  const pennant=flat(0xffca14)
@@ -376,9 +388,9 @@ function build(){
  const halo=texture(glow)
  plane(flat(0x0a2832),0,-.52,0,90,72,-pi/2)
  plane(boards,0,.57,-16.75,54,1.14)
- plane(boards,0,.49,16.95,54,.98,0,pi)
+
  let blinks=[]
- for(let i=0;i<56;i++){
+ for(let i=0;i<18;i++){
  let flare=new T.Sprite(new T.SpriteMaterial({map:halo,transparent:true,blending:T.AdditiveBlending,depthWrite:false}))
  flare.material.color.multiplyScalar(4);flare.position.set(-30+60*((i*.618)%1),1.6+(i*3.31)%6,-17.1-(i*3.31)%6*.65);flare.scale.setScalar(.74);scene.add(flare);blinks.push(flare)
  }
@@ -424,7 +436,7 @@ function build(){
  o.castShadow=true;o.frustumCulled=false;scene.add(o);parts[name]=o;o.count=0;o.instanceMatrix.setUsage(T.DynamicDrawUsage)
  }
  batch('round',sphere,300)
- function profile(name,points){batch(name,new T.LatheGeometry(points.map(([x,y])=>new T.Vector2(x,y)),16),112)}
+ function profile(name,points){batch(name,new T.LatheGeometry(points.map(([x,y])=>new T.Vector2(x,y)),8),112)}
  profile('shirt',[[0,0],[.222,0],[.225,.1],[.203,.29],[.245,.64],[.282,.96],[.24,1.05],[.116,1.13],[0,1.13]])
  profile('cloth',[[0,0],[.116,0],[.133,.06],[.14,.98],[.133,1],[0,1]])
  profile('calf',[[0,0],[.072,0],[.088,.26],[.079,.55],[.052,.94],[0,1]])
@@ -552,7 +564,7 @@ function build(){
  ;[football.material,...Object.values(parts).map(o=>o.material)].forEach(m=>rim(m,m===parts.round.material))
  const blades=new T.InstancedBufferGeometry()
  blades.setAttribute('position',new T.Float32BufferAttribute([-.012,0,0,.012,0,0,.023,.083,.015],3))
- const centers=new Float32Array(60000*3)
+ const centers=new Float32Array(16000*3)
  for(let i=0;i<centers.length;i+=3)centers.set([rand()*54-27,rand(),rand()*36-18],i)
  blades.setAttribute('root',new T.InstancedBufferAttribute(centers,3))
  const tufts=mesh(scene,blades,new T.ShaderMaterial({uniforms,side:T.DoubleSide,
@@ -603,11 +615,13 @@ function build(){
   }
   splashes.instanceMatrix.needsUpdate=true
   if(splashes.count)splashes.instanceColor.needsUpdate=true
-  rainGeo.setDrawRange(0,[9200,6200,3600][quality])
-  blades.instanceCount=[60000,36000,18000][quality]
+  rainGeo.setDrawRange(0,[4400,2200,1100][quality])
+  blades.instanceCount=[16000,3000,0][quality]
   for(const {o,side,base} of nets){
    let pos=o.geometry.attributes.position
    let push=(mode==='goal'||mode==='replay')&&side*b.x>23?min(1,(side*b.x-23)*.78):0
+   if(!push&&!o.userData.deformed)continue
+   o.userData.deformed=!!push
    for(let i=0;i<pos.count;i++){
     const u=base[i*3],v=base[i*3+1]
     pos.setZ(i,side*push*.78*cos(u*pi/8)*cos(v*pi/3.1)*Math.exp(-.38*((u+b.z)**2+(v+1.55-b.y)**2))*(.85+.15*sin(now*.019)))
@@ -626,7 +640,7 @@ function build(){
   const target=camera.getWorldDirection(new T.Vector3());target.y*=-1
   mirror.lookAt(target.add(mirror.position));mirror.updateMatrixWorld()
   uniforms.reflectedVP.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse)
-  let hidden=[lawn,decals,bs,ring,meter,flag,rain,tufts,crowdBody,...beams]
+  let hidden=[lawn,decals,bs,ring,meter,flag,rain,tufts,...terraces,...beams]
   const vis=hidden.map(o=>o.visible)
   hidden.forEach(o=>o.visible=false)
   renderer.setRenderTarget(reflection);renderer.render(scene,mirror);renderer.setRenderTarget(null)
@@ -693,13 +707,24 @@ function build(){
   if(enabled[10]){renderer.setRenderTarget(bloom);renderer.render(bright,lens)}
   renderer.setRenderTarget(null);renderer.render(composite,lens)
  }
- let w,h,detail
+ const dry=flat(0xffffff,{map:field.map})
+ const quick=Object.values(parts).map(o=>[o,o.material,new T.MeshLambertMaterial({color:0xffffff})])
+ let w,h,detail,lastScale,seq=0
  return (frames,b,id,charge,now,mode)=>{
- if(w!==innerWidth||h!==innerHeight||detail!==quality){detail=quality;w=innerWidth;h=innerHeight;renderer.setPixelRatio(min(devicePixelRatio,[1.5,1.15,1][quality])*[1,.92,.72][quality]);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ if(w!==innerWidth||h!==innerHeight||detail!==quality||lastScale!==scale){
+  detail=quality;lastScale=scale;w=innerWidth;h=innerHeight
+  const limit=[1600000,940000,560000][quality]
+  renderer.setPixelRatio(scale*min(devicePixelRatio,[1.25,1,1][quality],Math.sqrt(limit/(w*h))))
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
+  lawn.material=quality===0?field:dry
+  for(const [o,full,fast] of quick)o.material=quality===0?full:fast
+  if(quality){frame.setSize(1,1);bloom.setSize(1,1);reflection.setSize(1,1)}
+  seq=0
+ }
  for(const {m,r,strength} of materials){
   m.normalScale.setScalar(strength*enabled[1]);m.roughness=enabled[2]?r:1
  }
- parts.round.geometry=mode==='replay'||quality===0?sphere:coarse
+ parts.round.geometry=quality===0?sphere:coarse
  for(let o of Object.values(parts))o.count=0
  decals.count=0
  shadow.opacity=.22
@@ -714,14 +739,21 @@ function build(){
  blinks.forEach((o,i)=>o.material.opacity=max(0,sin(now*.003+i*1.31))**27)
  football.position.set(b.x,b.y,b.z);football.rotation.set(b.z*3,0,-b.x*3);bs.position.set(b.x,.025,b.z)
  let q=frames[id].q;ring.position.set(q.x,.04,q.z);flag.position.set(q.x,2.52,q.z);meter.visible=!!charge;meter.scale.x=charge*1.55;meter.position.set(q.x,2.27,q.z)
- let d=max(1,.82/camera.aspect)/zoom
+ const d=max(1,.82/camera.aspect)/zoom
  camera.position.set(fx*.93,15*d,fz+27*d);camera.lookAt(fx,0,fz-3.55*d)
  if(mode==='replay'){
-  fx+=.35*(b.x-fx);fz+=.35*(b.z-fz)
-  camera.position.set(fx-(5+max(0,fz-5)*.5)*Math.tanh(fx*.22),2.15,min(15.6,fz+10))
-  camera.lookAt(fx,1.2,fz)
+  // The near touchline is open. Keep a constant standoff and tilt instead
+  // of pinning Z to the boundary, which used to flip the lens overhead.
+  const x=T.MathUtils.clamp(fx,-24,24),z=T.MathUtils.clamp(fz,-15,15)
+  const distance=max(1,.74/camera.aspect)
+  camera.position.set(x-5*Math.tanh(x*.12),5.5*distance,z+11*distance)
+  camera.lookAt(.45*x+.55*b.x,1+min(4,max(0,b.y-1))*.78,.45*z+.55*b.z)
  }
- weather(frames,now,mode,b);reflect()
- broadcast(mode)
+ for(const stand of terraces)stand.position.y=5.8+(mode==='goal'?.18*abs(sin(now*.008)):0)
+ weather(frames,now,mode,b)
+ if(quality===0){
+  if(seq++%3===0)reflect()
+  broadcast(mode)
+ }else renderer.render(scene,camera)
  }
 }

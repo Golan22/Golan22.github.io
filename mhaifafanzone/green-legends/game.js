@@ -1,5 +1,5 @@
 import {additions} from './europe.js'
-import {render} from './view.js?v=6'
+import {render} from './view.js?v=8'
 import {teams} from './teams.js'
 const $=id=>document.getElementById(id),cl=(v,l,h)=>Math.max(l,Math.min(v,h)),hyp=Math.hypot,D=(a,b)=>hyp(a.x-b.x,a.z-b.z),keys=new Set(),P=[],B={},levels=['קל','רגיל','קשה']
 let state='home',level=1,sel,owner,last,lock,held,goals,time,charge=0,wait=0,joy=[0,0],audio,on=true,noise,history=[],replay=[],resumer,mode='',target,tip=0
@@ -187,7 +187,7 @@ function kickoff(team){
  sel=field(0).at(-1);own(field(team).at(-1));owner.x=-.75*owner.s
  Object.assign(B,{x:0,z:0,y:.31,vx:0,vz:0,vy:0});last=null;history=[];mode='';wait=0;clear();tone(1850,.35,1550)
 }
-function start(){$('setup').hidden=true;lineUp();initAudio();state='play';screen(true);goals=[0,0];time=180;tip=2;kickoff(0);$('start').blur()}
+function start(){accumulator=0;prev=performance.now();$('setup').hidden=true;lineUp();initAudio();state='play';screen(true);goals=[0,0];time=180;tip=2;kickoff(0);$('start').blur()}
 $('start').onclick=()=>pick()
 const field=t=>P.filter(p=>p.t===t&&p.i),near=(t,b)=>field(t).sort((a,c)=>D(a,b)-D(c,b))[0]
 function dir(){let x=joy[0]+(+keys.has('r'))-(+keys.has('l')),z=joy[1]+(+keys.has('d'))-(+keys.has('u')),n=Math.max(1,hyp(x,z));return [x/n,z/n]}
@@ -372,9 +372,25 @@ function freeBall(dt){
  }else own(p)
 
 }
+function display(id,value){
+ const el=$(id)
+ if(el.textContent!==value)el.textContent=value
+}
+const snapshot=()=>({ready,p:P.map(p=>({...p})),b:{...B},id:P.indexOf(sel),charge})
+function replayAt(progress){
+ if(!replay.length)return snapshot()
+ const index=cl(progress,0,1)*(replay.length-1),i=Math.floor(index)
+ const a=replay[i],b=replay[i+1]
+ if(!b)return a
+ const t=index-i,lerp=(x,y)=>x+(y-x)*t
+ return {...a,b:{...a.b,x:lerp(a.b.x,b.b.x),y:lerp(a.b.y,b.b.y),z:lerp(a.b.z,b.b.z)},
+  p:a.p.map((q,k)=>({...q,x:lerp(q.x,b.p[k].x),z:lerp(q.z,b.p[k].z),step:lerp(q.step,b.p[k].step)}))}
+}
 let accumulator=0,prev=performance.now()
 function loop(now){
- requestAnimationFrame(loop);let dt=Math.min(.09,(now-prev)/1000);prev=now;controller()
+ requestAnimationFrame(loop);let dt=Math.min(.09,(now-prev)/1000);prev=now
+ if(document.hidden)return
+ if(state==='play'||connected||navigator.getGamepads?.()[0])controller()
  if(state!=='play')return
 
  feedbackTime-=dt;if(ready&&Math.hypot(...dir())>.12)ready=false
@@ -382,17 +398,20 @@ function loop(now){
   accumulator+=dt
   while(accumulator>=1/120&&!mode&&state==='play'){tick(1/120);accumulator-=1/120}
  }else accumulator=0
- let snap={ready,p:P.map(p=>({...p})),b:{...B},id:P.indexOf(sel),charge}
+ let snap=mode==='replay'?null:snapshot()
  if(!mode){if(!ready&&!dead)history.push(snap);if(history.length>120)history.shift()}
  else{
  wait-=dt
  if(mode==='goal'&&wait<=0){mode='replay';wait=2.3}
- if(mode==='replay'){snap=replay[cl(Math.floor((1-wait/2.3)*replay.length),0,replay.length-1)]||snap;if(wait<=0)kickoff(resumer)}
+ if(mode==='replay'){
+  if(wait<=0){kickoff(resumer);snap=snapshot()}
+  else snap=replayAt(1-wait/2.3)
  }
- $('score').textContent=goals.join(' : ');$('clock').textContent=Math.floor(Math.ceil(time)/60)+':'+String(Math.ceil(time)%60).padStart(2,'0')
- $('player').textContent=sel.num+' • '+sel.name
- $('notice').textContent=dead?dead.type+' • '+teams[choices[dead.t]].name+(dead.t?'':dead.type==='חוץ'||dead.type==='קרן'?' • מסירה או הרמה':' • מסירה או בעיטה'):mode==='goal'?'שער • '+teams[choices[1-resumer]].name:mode==='replay'?'הילוך חוזר':ready?($('touch').hidden?(teams[choices[0]].name+(legacy?' • מסירה ב־J':' • מסירה ב־S')):'הזז את הג׳ויסטיק או מסור כדי להתחיל'):feedbackTime>0?feedback:''
- $('shoot').textContent=dead&&!dead.t&&dead.type==='קרן'?'הרמה':dead&&!dead.t&&dead.type==='חוץ'?'מסירה':owner===sel?'בעיטה':'גלישה';$('pass').textContent=owner===sel?'מסירה':'החלפה'
+ }
+ display('score',goals.join(' : '));display('clock',Math.floor(Math.ceil(time)/60)+':'+String(Math.ceil(time)%60).padStart(2,'0'))
+ display('player',sel.num+' • '+sel.name)
+ display('notice',dead?dead.type+' • '+teams[choices[dead.t]].name+(dead.t?'':dead.type==='חוץ'||dead.type==='קרן'?' • מסירה או הרמה':' • מסירה או בעיטה'):mode==='goal'?'שער • '+teams[choices[1-resumer]].name:mode==='replay'?'הילוך חוזר':ready?($('touch').hidden?(teams[choices[0]].name+(legacy?' • מסירה ב־J':' • מסירה ב־S')):'הזז את הג׳ויסטיק או מסור כדי להתחיל'):feedbackTime>0?feedback:'')
+ display('shoot',dead&&!dead.t&&dead.type==='קרן'?'הרמה':dead&&!dead.t&&dead.type==='חוץ'?'מסירה':owner===sel?'בעיטה':'גלישה');display('pass',owner===sel?'מסירה':'החלפה')
  render(snap,mode,now)
 }
 requestAnimationFrame(loop)
